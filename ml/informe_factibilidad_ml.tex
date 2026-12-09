@@ -1,0 +1,246 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm}
+
+% Etiquetas en español
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+% Encabezado y pie de página estilo TFI
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textcolor{black!70}{UTN FRBA --- Tecnologías de la Automatización (K-4521)}}
+\fancyhead[R]{\footnotesize\textcolor{black!70}{Cátedra Civale}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{black!40}\leaders\hrule height \headrulewidth\hfill}}
+
+% Estilo de títulos con línea inferior como en el TFI
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection.}{0.5em}{}
+  [\vspace{0.2em}{\titlerule[0.7pt]}]
+\titlespacing*{\section}{0pt}{1.35em}{0.75em}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.95em}{0.35em}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{topsep=3pt,itemsep=3pt,leftmargin=1.4em}
+
+\begin{document}
+
+% ============================================================================
+% CARÁTULA
+% ============================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{0.8cm}
+  {\Large \textbf{UNIVERSIDAD TECNOLÓGICA NACIONAL}}\\[0.25cm]
+  {\large \textbf{FACULTAD REGIONAL BUENOS AIRES}}\\[0.15cm]
+  {\normalsize Departamento de Ingeniería en Sistemas de Información}\\[0.1cm]
+  {\normalsize Tecnologías de la Automatización (K-4521)}\\[0.6cm]
+  \rule{\textwidth}{1.5pt}
+  \vspace{2.2cm}
+
+  {\LARGE \textbf{Factibilidad de Implementación de Machine Learning}}\\[0.8cm]
+
+  {\large \textit{Transferencia de conceptos de aprendizaje automático aplicados al sistema de control de CPU mediante DVFS (TFI)}}\\[4.2cm]
+
+  \begin{flushleft}
+    \textcolor{black!45}{\rule{\textwidth}{0.5pt}}\\[0.35cm]
+    \begin{tabular}{@{}p{0.48\textwidth}p{0.48\textwidth}@{}}
+      \textbf{Cátedra:} Cátedra Civale & \textbf{Alumno:} \\
+      \textbf{Curso:} K-4521 (2° Cuatrimestre 2026) & Fernandez Cruz, Mateo --- Leg. 209.986-0 \\
+      \textbf{Institución:} UTN --- FRBA (DISI) & {\small\textcolor{black!70}{mfernandezcruz@frba.utn.edu.ar}} \\
+      \textbf{Modalidad:} Trabajo Individual & \textbf{Fecha:} Noviembre 2026
+    \end{tabular}
+  \end{flushleft}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% ============================================================================
+% BREVE CONTEXTO DEL TFI
+% ============================================================================
+\section*{Punto de partida: nuestro modelo del TFI}
+
+En el Trabajo Final Integrador (TFI) modelamos y simulamos un sistema de control de lazo cerrado para administrar el uso de CPU de un servidor en rack mediante \textbf{DVFS} (\textit{Dynamic Voltage and Frequency Scaling}). El sistema usa un controlador PID digital con banda muerta ($\pm 5\%$) para sostener la utilización cerca del \textit{setpoint} de $75\%$ ($3.75\text{ V}$), regulando el reloj entre $1.20\text{ GHz}$ y $3.60\text{ GHz}$ ante variaciones de carga o ataques DoS, y respetando la protección física por temperatura (\textit{Thermal Throttling} al llegar a $90^\circ\text{C}$). Como complemento, planteamos una red de sensores IoT en el rack reportando variables ambientales por MQTT.
+
+A partir del documento de Management Solutions (\textit{Machine Learning, una pieza clave en la transformación de los modelos de negocio}) y lo trabajado en clase, a continuación se analiza qué sentido real tendría incorporar \textit{Machine Learning} (ML) en este escenario.
+
+% ============================================================================
+% 1. GRADO DE FACTIBILIDAD
+% ============================================================================
+\section{Grado de factibilidad de implementar Machine Learning}
+
+Evitando caer en el «positivismo tecnológico» de querer meter inteligencia artificial en cualquier lado porque está de moda, conviene separar la respuesta en dos escalas distintas:
+
+\subsection{Sobre el modelo aislado del TFI (lazo interno del procesador)}
+Si miramos únicamente el control DVFS dentro de una sola CPU, la factibilidad práctica es \textbf{baja} y no aporta un valor real frente al PID. Como vimos en clase, un procesador tiene un techo físico claro: subir la frecuencia aumenta el consumo y el calor, pudiendo derivar en una \textbf{corrida térmica} que obliga al hardware a frenar o cortar por interrupción (\texttt{PROCHOT\#}). Meter un algoritmo de ML adentro de ese lazo rápido traería más problemas que soluciones:
+\begin{itemize}
+  \item \textbf{Consumo de la propia planta:} evaluar un modelo pesado cada pocos milisegundos gastaría ciclos de cálculo y energía en la misma CPU que queremos aliviar.
+  \item \textbf{Latencia e interpretabilidad:} el PID con banda muerta se calcula en un instante con cuentas simples y predecibles. En cambio, un modelo complejo actúa más como «caja negra», pierde trazabilidad y no es adecuado para gobernar límites físicos directos del silicio.
+\end{itemize}
+
+\subsection{Sobre un sistema de mayor porte que lo contenga (Data Center / Cluster)}
+Si subimos un nivel hacia el \textbf{orquestador de un centro de datos o cluster cloud/edge} que agrupa muchos servidores como el del TFI (junto con el balanceador de carga y el monitoreo ambiental de los racks), la factibilidad pasa a ser \textbf{alta}.
+
+En las simulaciones del TFI quedó claro que cuando cae un ataque DoS fuerte o falla un cooler, el actuador DVFS llega rápido a su tope ($3.60\text{ GHz}$, o $2.60\text{ GHz}$ en contingencia térmica) y satura; mientras tanto, encender nodos nuevos por escalado horizontal demora entre 30 y 120 segundos, y la optimización pasa por repartir hilos en paralelo entre más equipos. En esa capa superior el ML sí suma valor concreto trabajando de forma \textbf{predictiva} por encima del PID:
+\begin{itemize}
+  \item \textbf{Pre-escalado ante picos de carga:} anticipar subas de demanda unos minutos antes según el comportamiento histórico para levantar instancias antes de que sature la cola del procesador.
+  \item \textbf{Clasificación temprana de tráfico anómalo:} distinguir si una rampa brusca de peticiones corresponde a usuarios reales o al inicio de un ataque DoS para filtrar antes en el borde.
+  \item \textbf{Mantenimiento y enfriamiento predictivo:} cruzar la exigencia de las CPUs con la temperatura de los pasillos del rack para detectar degradaciones de ventilación antes de tocar los $90^\circ\text{C}$.
+\end{itemize}
+
+A nivel de contexto, esta opción cierra porque en un data center mediano o grande ya están amortizadas las condiciones de base (energía respaldada por UPS/grupos electrógenos, red interna rápida, gran volumen de datos y capacidad de cómputo/GPUs para entrenar). En una instalación muy chica o con presupuesto ajustado, en cambio, el costo de mantener la infraestructura o pagar abonos de \textit{cloud} para correr estos modelos probablemente no se justifique.
+
+% ============================================================================
+% 2. FUENTES DE INFORMACIÓN CONSIDERADAS
+% ============================================================================
+\section{Fuentes consideradas}
+
+En aprendizaje automático la «experiencia» ($E$) se apoya en acumular datos variados para que, al procesarlos y cruzarlos, aparezcan \textbf{metadatos} (indicadores derivados como tasas de calentamiento o perfiles horarios) que revelen patrones no evidentes a simple vista. No nos quedaríamos solo con bases de datos IT clásicas, sino sumando datos tomados directamente \textbf{desde el campo}:
+
+\begin{itemize}
+  \item \textbf{Fuentes estructuradas (series temporales e instrumentación):}
+  \begin{itemize}
+    \item \textit{Telemetría interna de los servidores:} registros periódicos de uso real de CPU (contadores MSR \texttt{APERF}/\texttt{MPERF}), frecuencia DVFS, tensión $V_{\text{core}}$, error del lazo $e(k)$ y temperatura de juntura (sensor DTS), equivalentes al historial de nuestro \texttt{tablero\_control.txt}.
+    \item \textit{Sensores y transductores embebidos en el rack (IoT / M2M):} mediciones de temperatura y humedad en pasillos fríos/calientes (BME280/DHT22), temperatura infrarroja en etapas de potencia VRM (MLX90614) y régimen PWM de ventiladores.
+    \item \textit{Métricas operativas de red y cluster:} caudal de solicitudes ($R(t)$), latencia de servicio (SLA $< 15\text{ ms}$), longitud de colas de hilos y cantidad de nodos activos.
+  \end{itemize}
+
+  \item \textbf{Fuentes no estructuradas / transaccionales y de contexto:}
+  \begin{itemize}
+    \item \textit{Tráfico transaccional de campo y logs crudos:} en las capas bajas, tanto los eventos que suben desde los dispositivos IoT como las peticiones entrantes constituyen \textbf{tráfico transaccional} con una clara \textbf{asimetría ascendente} (sube un flujo masivo de lecturas y eventos desde el borde hacia el servidor, frente a muy pocas órdenes descendentes). A eso se suman los logs de texto de servidores web, errores de kernel y alertas de firewall/WAF, que recién después un proceso IT ordena y estructura.
+    \item \textit{Variables externas:} agenda de eventos comerciales o cierres contables (que explican picos genuinos) y temperatura exterior del edificio.
+  \end{itemize}
+\end{itemize}
+
+Por el lado normativo y de privacidad (tipo GDPR), al tratarse casi por completo de mediciones entre máquinas (M2M), no se manejan datos sensibles de personas más allá de tener que anonimizar direcciones IP al guardar trazas de red.
+
+% ============================================================================
+% 3. PARADIGMA DE APRENDIZAJE CONSIDERADO
+% ============================================================================
+\section{Paradigma de aprendizaje considerado}
+
+El paradigma principal elegido es el \textbf{Aprendizaje Supervisado} bajo una modalidad \textbf{inferencial}, complementado en la etapa previa de preparación por técnicas de \textbf{Aprendizaje No Supervisado}:
+
+\begin{itemize}
+  \item \textbf{Aprendizaje Supervisado --- enfoque inferencial (principal):} En el historial del centro de datos contamos tanto con las variables explicativas previas ($x$) como con lo que efectivamente ocurrió minutos después ($y$), conformando pares de entrenamiento $(x_i, y_i)$. Es un esquema típicamente inferencial porque la meta a responder ya está fijada de antemano sobre el fenómeno:
+  \begin{itemize}
+    \item \textit{Clasificación (variable $y$ discreta):} estimar la probabilidad de que un servidor o rack entre en \textbf{contingencia operativa} en los próximos minutos (\texttt{1 = saturación de SLA / alerta térmica / DoS}, \texttt{0 = operación normal}). Es el paralelo directo del modelo de \textit{scoring} del ejercicio cuantitativo (\textit{default} vs. \textit{no default}).
+    \item \textit{Regresión (variable $y$ continua):} predecir el volumen continuo de carga $R(t+\Delta t)$ a corto plazo para anticipar el encendido de nodos en el balanceador.
+  \end{itemize}
+
+  \item \textbf{Aprendizaje No Supervisado (complementario):} Acá se trabaja solo con observaciones $\Delta = \{x_i\}$ sin una salida etiquetada previa (\textit{knowledge discovery}). Nos sirve tanto para agrupar variables y limpiar la muestra inicial como para detectar anomalías nuevas (por ejemplo, un patrón raro de consumo o red que nunca se había etiquetado antes).
+\end{itemize}
+
+% ============================================================================
+% 4. TÉCNICAS DE APRENDIZAJE: DEL ACCESO AL MODELO
+% ============================================================================
+\section{Técnicas involucradas: desde el acceso al dato hasta el modelo}
+
+Siguiendo como referencia el \textbf{Ejercicio cuantitativo} de Management Solutions, la estructura completa no arranca recién en el algoritmo matemático, sino que recorre desde cómo capturamos el dato en la red hasta cómo se valida y mantiene el modelo:
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.32cm,
+    box/.style={draw=black!65, rounded corners=2pt, fill=gray!8, align=center, font=\scriptsize, minimum height=1.15cm, text width=2.55cm},
+    arr/.style={-{Stealth[length=2mm]}, thick, draw=black!70}
+  ]
+    \node[box] (ing) {\textbf{1. Acceso e Ingesta}\\Gateway, MQTT,\\APIs y parsing logs};
+    \node[box, right=of ing] (kd) {\textbf{2. Fase 1: KD}\\Missings, outliers,\\clustering, Elastic Net};
+    \node[box, right=of kd] (mod) {\textbf{3. Fase 2: Modelo}\\Logístico (base) vs.\\Random Forest / Boost};
+    \node[box, right=of mod] (val) {\textbf{4. Validación}\\k-fold CV, ROC,\\sesgos y corte};
+    \node[box, right=of val] (act) {\textbf{5. Operación}\\Orquestador +\\PID DVFS local};
+
+    \draw[arr] (ing) -- (kd);
+    \draw[arr] (kd) -- (mod);
+    \draw[arr] (mod) -- (val);
+    \draw[arr] (val) -- (act);
+  \end{tikzpicture}
+  \caption{Estructura de punta a punta desde el acceso a los datos hasta la actuación.}
+\end{figure}
+
+\subsection{Acceso a los datos, transporte e ingesta inicial}
+Para juntar la telemetría hay que contemplar primero la separación entre \textbf{tecnologías de acceso} (el vínculo local de los sensores y placas en el rack, por bus serie/I2C o WiFi/Ethernet local) y la \textbf{red de transporte} hacia el servidor central o la nube. En el medio actúa el nodo \textbf{Edge Gateway}, que funciona como «transductor protocolar» adaptando las tramas ligeras de campo (MQTT) hacia la red IP de transporte, apoyado en \textbf{middleware y APIs} para unificar formatos distintos de manera transparente. En este tramo es clave cuidar la latencia, la \textbf{seguridad} de la transmisión (asegurar integridad para que no se pierdan mensajes en camino) y la \textbf{protección} mediante cifrado, recordando que la calidad de servicio (QoS) extremo a extremo siempre queda limitada por el eslabón más flojo de la red.
+
+Una vez almacenados los datos en un repositorio histórico (trabajando con SQL y Python), sobre los \textbf{logs de texto no estructurados} se aplica \textbf{parsing y tokenización} (o ponderación de términos tipo \textbf{TF-IDF} sobre códigos de fallo) para convertirlos en contadores y metadatos numéricos por ventana de tiempo (ej. cantidad de errores \texttt{5xx} o rechazos de conexión por minuto).
+
+\subsection{Fase 1: Knowledge Discovery y preparación de la muestra}
+Tal como se hace en la primera fase del ejercicio cuantitativo del apunte, antes de modelar hay que depurar las series crudas:
+\begin{itemize}
+  \item \textbf{Entendimiento y calidad del dato:} análisis descriptivo inicial para filtrar lecturas corruptas o sensores trabados en un valor fijo.
+  \item \textbf{Imputación de faltantes (\textit{missings}):} ante microcortes o paquetes MQTT perdidos, se imputan los huecos con la media de la ventana reciente, mediante regresión sobre sensores vecinos del mismo pasillo, asignando la media del grupo por \textit{clustering}, o fijando un código testigo (como el \texttt{9999} usado en el estudio para \textit{Random Forest}) para que el árbol tome la propia falta de reporte del sensor como síntoma de problema.
+  \item \textbf{Tratamiento de atípicos (\textit{outliers}):} recorte con piso en el \textbf{percentil 1 (\textit{floor})} y techo en el \textbf{percentil 99 (\textit{cap})} sobre ruido eléctrico de medición, cuidando de no aplanar los picos reales de sobrecarga que nos interesa predecir.
+  \item \textbf{Convergencia de variables, escalado y regularización:} como muchas señales del rack miden casi lo mismo (frecuencias, corrientes VRM, temperaturas cercanas), se normalizan las escalas y se aplica \textbf{Clustering ($k$-means / PAM)} buscando convergencia en grupos de comportamiento similar, o reducción de dimensionalidad (\textbf{PCA}, sabiendo que resigna algo de interpretabilidad). Después, en vez de elegir variables a mano (\textit{stepwise}), se usa regularización con \textbf{Red Elástica (\textit{Elastic Net})}, combinando penalización LASSO y \textit{Ridge} para descartar variables irrelevantes.
+\end{itemize}
+
+\subsection{Fase 2: Estimación y conformación del modelo}
+Siguiendo el criterio comparativo del estudio de préstamos, se entrenan varios candidatos sobre la muestra preparada para ver cuál discrimina mejor sin sumar complejidad de gusto:
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+    \toprule
+    \textbf{Técnica} & \textbf{Papel en el análisis} & \textbf{Aplicación concreta al sistema} \\
+    \midrule
+    \textbf{Regresión Logística} & Modelo clásico base (\textit{Challenger}) & Usa pocas variables principales (\% CPU, pendiente de peticiones y temperatura DTS). Fácil de auditar; marca el piso de comparación. \\
+    \addlinespace[3pt]
+    \textbf{Red Elástica} & Lineal regularizado & Incorpora decenas de señales de sensores y logs quedándose solo con las que suman poder predictivo. \\
+    \addlinespace[3pt]
+    \textbf{Random Forest} (\textit{Ensemble - Bagging}) & Modelo principal elegido & Promedia múltiples árboles independientes armados por muestreo aleatorio. En el ejercicio cuantitativo logró el mejor acierto y AUC; tolera variables correlacionadas, frena el \textit{overfitting} y ordena qué variables pesan más. \\
+    \addlinespace[3pt]
+    \textbf{AdaBoost / Gradient Boosting} (\textit{Boosting}) & Alternativa secuencial & Trabaja como un esquema iterativo de corrección de error, dándole más peso a los casos mal clasificados antes (útil porque las fallas térmicas o ataques son eventos minoritarios en el historial). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Técnicas evaluadas para conformar el modelo predictivo del cluster.}
+\end{table}
+
+Otras técnicas del texto como \textbf{SVM} (con kernel lineal o radial) o \textbf{Redes Neuronales / Deep Learning} se descartan en primera instancia: igual que pasó en el ejercicio de referencia, las SVM suelen sumar costo sin mejorar la separación frente a métodos más directos, y el \textit{deep learning} mete millones de parámetros tipo «caja negra» innecesarios para datos tabulares de telemetría.
+
+\subsection{Validación, control de sesgos y operación conjunta}
+\begin{itemize}
+  \item \textbf{Validación y sesgos:} se particiona la historia usando \textbf{$k$-fold cross-validation} o \textbf{bootstrapping} para evitar el sobreentrenamiento (\textit{overfitting}), vigilando que no haya \textbf{sesgos} en la interpretación (por ejemplo, entrenar solo con tráfico de días hábiles y asumir que todo pico nocturno es un ataque) ni relaciones espurias (\textit{data dredging}).
+  \item \textbf{Curva ROC, matriz de confusión y punto de corte:} se mide el poder discriminante con el área bajo la \textbf{curva ROC (AUC)} y se define en la \textbf{matriz de confusión} el umbral de probabilidad que equilibre Error Tipo I y Tipo II. Acá un falso negativo (no prever una saturación y tirar el SLA) sale mucho más caro que un falso positivo (encender ventilación o un nodo de más por unos minutos).
+  \item \textbf{Autoaprendizaje supervisado:} el algoritmo se recalibra periódicamente cuando cambia el perfil de uso de las aplicaciones, manteniendo a la regresión logística como \textit{challenger} de control y dejando siempre al \textbf{PID local con DVFS y \texttt{PROCHOT\#}} como resguardo físico instantáneo en cada servidor.
+\end{itemize}
+
+% ============================================================================
+% CONCLUSIÓN
+% ============================================================================
+\section{Conclusión}
+
+Si bajamos la teoría a tierra sin endulzar los resultados, implementar Machine Learning \textbf{adentro} del lazo cerrado DVFS de nuestro TFI no vale la pena: para regular tensión y frecuencia segundo a segundo y evitar una corrida térmica, un controlador PID con banda muerta es mucho más barato, rápido, limpio y seguro.
+
+Donde sí tiene sentido real y alta factibilidad es un escalón más arriba, en la gestión del cluster o centro de datos que contiene a esos servidores. Ahí, aprovechando el flujo de datos de campo (sensores IoT del rack por MQTT, métricas de red y contadores de hardware), un modelo supervisado inferencial armado con \textit{Random Forest} —previa limpieza y regularización al estilo del ejercicio cuantitativo— aporta lo único que el lazo cerrado clásico no puede hacer por sí solo: anticiparse varios minutos antes de que el actuador físico llegue a su techo y sature. Eso sí, el precio de ganar esa anticipación es sumar bastante complejidad de validación, red y mantenimiento, por lo que solo se justifica cuando la escala crítica del centro de cómputo realmente lo demanda.
+
+% ============================================================================
+% REFERENCIAS
+% ============================================================================
+\section*{Referencias}
+\begin{itemize}
+  \item \textbf{Management Solutions (2018).} \textit{Machine Learning, una pieza clave en la transformación de los modelos de negocio} (incluyendo apartado \textit{Ejercicio cuantitativo}, págs. 30--37). Material de cátedra.
+  \item \textbf{Cátedra Civale (2026).} Clase temática y presentaciones sobre \textit{Revolución digital, modelos de negocio y Machine Learning} (07/11/2026). Tecnologías de la Automatización, UTN FRBA.
+  \item \textbf{Garmon, G. G. \& Fernandez Cruz, M. (2026).} \textit{Sistema de Control de Lazo Cerrado para Administración de CPU Mediante Escalado Dinámico de Voltaje y Frecuencia (DVFS)}. Trabajo Final Integrador (TFI), UTN FRBA.
+\end{itemize}
+
+\end{document}

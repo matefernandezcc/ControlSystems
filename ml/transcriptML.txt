@@ -1,0 +1,5425 @@
+Title: Machine Learning | Teoría de Control UTN | 7/11/2026
+
+(0:01) Eh, de ese artículo vamos a ver, déjenme
+
+(0:06) un segundito, porque yo lo que hice fue
+
+(0:09) pasar el artículo, digamos,
+
+(0:13) más sencillo
+
+(0:14) a a una presentación. Denme un segundo
+
+(0:17) que dejo de compartir un poquito
+
+(0:20) y
+
+(0:21) me tengo que cambiar acá de pantalla.
+
+(0:32) Poquito nada más de tiempo.
+
+(0:54) Bueno, ahí venimos. Ahora ya les muestro
+
+(0:56) una primer presentación.
+
+(1:05) Y acá
+
+(1:16) Bueno.
+
+(1:19) Ahí vamos de vuelta.
+
+(1:35) ¿ Ahí lo ven, no?
+
+(1:39) Sí.
+
+(1:39) Sí.
+
+(1:40) Bueno.
+
+(1:41) Les decía, el artículo este yo lo lo lo
+
+(1:43) lo con un agente lo lo transformé en una
+
+(1:45) presentación como para que sea más fácil
+
+(1:47) de poder visualizarlo ahora.
+
+(1:50) Reitero, la idea de esto es que tomemos
+
+(1:52) estos conceptos básicos,
+
+(1:54) ¿está bien? Y que después pensemos
+
+(1:57) tomando como referencia nuestro trabajo
+
+(2:00) final el segmento donde se mueve ese
+
+(2:02) trabajo final,
+
+(2:03) y ver
+
+(2:06) de qué incidencia podría tener una
+
+(2:08) situación de de de
+
+(2:10) qué factibilidad de ocurrencia podría
+
+(2:12) tener, para qué serviría, etcétera,
+
+(2:14) etcétera.
+
+(2:16) Bien, yo les decía, cuestión contextual
+
+(2:18) que tiene que ver inicialmente con la
+
+(2:20) revolución digital y la transformación
+
+(2:22) de los modelos de negocio. ¿Hm?
+
+(2:25) Entonces,
+
+(2:26) concepto de estrategia,
+
+(2:29) está bien, nuevas estrategias de
+
+(2:30) trabajo.
+
+(2:32) Tema muy fuerte, tiene que ver con lo
+
+(2:35) que es
+
+(2:36) todo lo que tiene que ver con los datos
+
+(2:38) y la modelización. Fundamentalmente
+
+(2:40) cuando se habla de datos eh y acá un una
+
+(2:43) diferencia respecto de lo que
+
+(2:44) históricamente fue la
+
+(2:48) eh el IT,
+
+(2:49) que es lo que venimos hablando también.
+
+(2:51) Fíjense, cambia el acceso,
+
+(2:53) almacenamiento, proceso, procesamiento y
+
+(2:55) modelización de los datos. Y acá cuando
+
+(2:58) dice que cambia el acceso, básicamente
+
+(3:01) se está refiriendo a que ya no estamos
+
+(3:03) hablando de datos intercambiados entre
+
+(3:06) sistemas
+
+(3:08) del tipo IT, sino que estamos
+
+(3:09) incorporando también datos que vienen
+
+(3:12) desde el campo. Y esto eh se relaciona
+
+(3:15) con lo que hicimos la última y la
+
+(3:16) anterior clase respecto del eh
+
+(3:20) ¿Está bien? Eh, obviamente esto impacta,
+
+(3:25) por ejemplo, en eh los procesos
+
+(3:27) comerciales, operativos, como le decía
+
+(3:29) antes, transporte, por ejemplo, el tema
+
+(3:31) de almacenamiento, el tema de
+
+(3:33) distribución, el tema de estoqueo,
+
+(3:36) etcétera, etcétera. Aparecen fuertes
+
+(3:39) nuevos riesgos. Hoy básicamente los
+
+(3:41) riesgos están este cruzados
+
+(3:44) por la la alta densidad e incidencia que
+
+(3:48) tiene el networking, están fuertemente
+
+(3:50) cruzados por el tema de la
+
+(3:52) ciberseguridad.
+
+(3:53) Eh, no sé si era con ustedes que
+
+(3:54) hablamos lo de la otra vez de las
+
+(3:56) heladeras de Francia.
+
+(3:59) ¿Era con ustedes?
+
+(4:01) Creo que no, creo que fue con el otro.
+
+(4:02) No, pero ¿escucharon la esa.
+
+(4:04) Lo había comentado, profe, la creo que
+
+(4:06) la semana pasada, si no me equivoco.
+
+(4:08) no sé si escucharon la semana anterior
+
+(4:11) o esta última semana volvió a pasar otro
+
+(4:13) problema. ¿Escucharon eso?
+
+(4:15) Sí, con los bancos de sangre.
+
+(4:16) Con los bancos de sangre.
+
+(4:18) Está bien en Suecia, digamos, es una un
+
+(4:21) tema conflictivo, ¿no? Que obviamente va
+
+(4:24) a tener que llevar porque esto esto esto
+
+(4:25) nos retrocede, todo este tema
+
+(4:27) tecnológico nos retrocede.
+
+(4:29) Esto va a llevar a eh tener que
+
+(4:31) incentivar muchísimo más el tema de las
+
+(4:34) barreras de protección de lo que sea la
+
+(4:36) ciberseguridad. De cualquier manera,
+
+(4:38) de cualquier manera, es algo
+
+(4:39) absolutamente inquietante.
+
+(4:41) Y acá viene un tema muy conflictivo
+
+(4:45) que
+
+(4:46) es el tema de la normativa. Nosotros nos
+
+(4:48) venimos manejando históricamente por
+
+(4:50) normativas,
+
+(4:52) ¿está bien? En todo lo que tiene que ver
+
+(4:54) con los procesos, en todo incluso lo que
+
+(4:56) tiene que ver con el tema del working,
+
+(4:58) etcétera, etcétera. La digitalización de
+
+(5:01) esto abre un mundo nuevo, un contexto
+
+(5:03) nuevo y hay todo un tema
+
+(5:06) que tiene que ver con quién, cómo y de
+
+(5:09) qué forma se introducen nuevas
+
+(5:11) regulaciones. Entonces, fíjense que este
+
+(5:14) es un problema histórico de la
+
+(5:15) regulación y habrán escuchado quizás
+
+(5:18) alguna cuestión histórica como como
+
+(5:20) cuando Carter era presidente que en
+
+(5:22) Estados Unidos que intentaban regular la
+
+(5:25) internet,
+
+(5:26) ¿está bien? Como como elemento debido a
+
+(5:29) incipientes problemas que había con la
+
+(5:31) seguridad, etcétera, etcétera.
+
+(5:34) Se generó toda una discusión global
+
+(5:36) entre el mundo académico, el mundo
+
+(5:38) tecnológico y hasta representantes del
+
+(5:41) mundo de usuarios
+
+(5:42) y eh bueno, se terminó en
+
+(5:45) hacer prevalecer el concepto de que si
+
+(5:47) se regulaba internet dejaba de ser
+
+(5:50) internet.
+
+(5:53) ¿Por qué creen que se dice esto?
+
+(5:59) ¿Qué les parece?
+
+(6:00) Dejaría Dejaría de ser abierto y
+
+(6:03) es un poco
+
+(6:04) para ser una absolutamente abierta.
+
+(6:09) ¿Está bien? Y nace
+
+(6:11) desde un concepto caótico
+
+(6:16) eh caótico desde el orden caótico, ¿no?
+
+(6:19) Este caótico en el cual no no no hay a
+
+(6:23) priori una regulación.
+
+(6:25) Eh, hoy es un tema que está [carraspeo]
+
+(6:26) fuertemente en discusión.
+
+(6:28) ¿De acuerdo? Si bien hasta ahora se vino
+
+(6:31) solventando
+
+(6:43) pero en realidad lo que se introducen
+
+(6:45) son tecnologías que permiten a
+
+(6:47) determinados usuarios y determinados
+
+(6:49) nodos adoptar de forma libre
+
+(6:53) el utilizar o no
+
+(6:55) ese tipo de normativa.
+
+(6:57) ¿Se comprende lo que digo?
+
+(7:02) Sí, sí.
+
+(7:03) Bueno.
+
+(7:05) Ehm,
+
+(7:07) básicamente esta idea bueno, impacto
+
+(7:08) fuerte en gobierno, cultura, así como
+
+(7:11) como elementos.
+
+(7:14) Y entonces fíjense en que aparece la
+
+(7:16) cuarta revolución industrial y digital,
+
+(7:19) ¿hm?
+
+(7:20) Una revolución
+
+(7:22) digamos caracterizada por el tema del
+
+(7:25) crecimiento exponencial ya a nivel de lo
+
+(7:28) que sería la eh velocidad y alcance
+
+(7:31) sobre una buena parte de la cadena de
+
+(7:32) valor. La cadena de valor es lo que
+
+(7:33) estábamos hablando antes o que yo les
+
+(7:35) decía del tema de almacenamiento,
+
+(7:38) etcétera, etcétera.
+
+(7:42) Se imponen barreras de entrada eh bajas.
+
+(7:44) ¿Esto qué qué implica? Bueno, tratar de
+
+(7:47) conseguir Fíjense que
+
+(7:49) acá lo que estamos tratando es de
+
+(7:50) acumular datos. ¿Qué sería la
+
+(7:52) experiencia en el mundo digital?
+
+(8:00) Para ustedes, ¿qué creen que sería la
+
+(8:01) experiencia del mundo digital?
+
+(8:03) Datos.
+
+(8:03) Tener muchos datos.
+
+(8:05) Exactamente, capturar datos.
+
+(8:08) ¿De acuerdo? Y fíjense, ¿recuerdan a,
+
+(8:10) ver, que yo en algún momento he hablado
+
+(8:12) del término experiencia cuando empezamos
+
+(8:14) a ver los sistemas de control?
+
+(8:19) ¿Alguno recuerda?
+
+(8:22) Medio al pasar realmente.
+
+(8:25) Los sistemas
+
+(8:26) no controlados
+
+(8:29) eh desde el concepto de control que
+
+(8:30) nosotros conocemos, ¿no?
+
+(8:32) Los sistemas no controlados.
+
+(8:35) Eh como por ejemplo el primer eh eh
+
+(8:39) la primera idea que discutimos del tipo
+
+(8:41) que tiene una vidriera sobre la avenida
+
+(8:43) Medrano que se oscurece
+
+(8:45) y el tipo a determinada hora prende la
+
+(8:47) luz.
+
+(8:49) ¿De acuerdo?
+
+(8:51) Hay
+
+(8:52) hay una solución de la problemática de
+
+(8:54) que hay poca luz. Sí, hay una solución.
+
+(8:57) No es una solución técnica,
+
+(8:59) hay una solución.
+
+(9:00) Y nosotros decíamos, ¿eso es algo
+
+(9:02) controlado desde el concepto de control?
+
+(9:07) No.
+
+(9:08) No.
+
+(9:10) ¿Por qué no? ¿Por qué no eh no?
+
+(9:14) Porque es todo manual, no hay un
+
+(9:16) controlador, no hay
+
+(9:17) eh
+
+(9:17) eh eso es que no hay técnica.
+
+(9:20) Eso es que no hay técnica.
+
+(9:21) Es manual, es humano, no hay técnica.
+
+(9:24) Pero, ¿por qué uno dice de que no es
+
+(9:26) controlado? Porque no se resuelven
+
+(9:29) las situaciones
+
+(9:31) de corrección
+
+(9:33) cuando, por ejemplo,
+
+(9:35) está bien a determinada hora
+
+(9:37) este se oscurece
+
+(9:40) y si no hay nadie que vaya y este,
+
+(9:42) digamos, opere,
+
+(9:44) ¿está bien? Eh o encienda la luz, el
+
+(9:47) sistema
+
+(9:48) automáticamente no lo va a hacer.
+
+(9:51) O sea, los procesos de corrección o de
+
+(9:54) medición y de a posteriori la corrección
+
+(9:58) no están automatizados porque no están
+
+(10:00) tecnificados. ¿Me van siguiendo?
+
+(10:05) ¿La solución esa en qué se basaba?
+
+(10:08) En lo que hacía la persona.
+
+(10:11) Y la persona por qué hace eso.
+
+(10:16) ¿Me explico bien?
+
+(10:17) Estoy medio disperso, disculpen, pero
+
+(10:19) ¿me explico bien?
+
+(10:20) Sí, sí, sí, sí, se entiende.
+
+(10:21) ¿Por qué hace eso la persona?
+
+(10:26) O te lo pongo más fácil.
+
+(10:27) En esa misma persona
+
+(10:31) eh no no quiere hacer este no quiere él
+
+(10:35) involucrarse.
+
+(10:37) Entonces pone un reloj automático
+
+(10:40) que a las 6 de la tarde prende la luz.
+
+(10:45) ¿Por qué él lo configura a las 6 de la
+
+(10:47) tarde?
+
+(10:49) Y porque que a esa hora claro para ya
+
+(10:51) anochece dependiendo la época del año.
+
+(10:54) Y ¿por qué por qué él asume que a esa
+
+(10:56) hora anochece? ¿En base a qué?
+
+(10:58) Experiencia.
+
+(10:59) Experiencia.
+
+(11:00) Ese es el concepto de experiencia. Ahora
+
+(11:02) la experiencia está basada en una
+
+(11:05) colección de datos que el tipo tiene
+
+(11:07) respecto de que a esa hora la tendencia
+
+(11:11) es que esté oscuro.
+
+(11:14) Pero no tiene los datos
+
+(11:16) de que a las 2 de la tarde puede
+
+(11:17) oscurecer.
+
+(11:21) ¿Me explico?
+
+(11:23) Si la persona
+
+(11:25) que supongamos supongamos una persona
+
+(11:27) normal, que no tiene una formación
+
+(11:28) predeterminada,
+
+(11:31) después de un tiempo
+
+(11:32) estudia estadística y probabilidad,
+
+(11:35) lo van a dotar de nuevas herramientas
+
+(11:38) que les va a permitir trazar nuevas
+
+(11:40) hipótesis
+
+(11:42) para tomar nuevas determinaciones. ¿Se
+
+(11:44) entiende esto?
+
+(11:47) Esa
+
+(11:49) ese derrotero de cosas, ese increscendo
+
+(11:52) de la experiencia
+
+(11:54) es el concepto de aprendizaje.
+
+(11:58) ¿Está?
+
+(12:01) ¿Queda claro? No sé, disculpen.
+
+(12:05) Sí, sí.
+
+(12:05) Sí, sí, queda claro.
+
+(12:07) ¿Mmm? Entonces
+
+(12:09) acá el el ABC de movida es tener la
+
+(12:12) mayor cantidad de datos posibles.
+
+(12:15) Ahora, la mayor cantidad de datos
+
+(12:17) posibles implica
+
+(12:20) poder colectar la mayor cantidad de
+
+(12:22) datos posibles.
+
+(12:24) Las tecnologías
+
+(12:26) de transmisión, básicamente, como ya lo
+
+(12:28) hemos discutido,
+
+(12:30) ¿está bien? Se preparan
+
+(12:32) para venir al campo. Y ahí aparecen las
+
+(12:35) tecnologías de transmisión, capaz que lo
+
+(12:37) vieron en redes de datos o en
+
+(12:38) comunicaciones, que son las tecnologías
+
+(12:40) de acceso.
+
+(12:42) ¿Hm? Ustedes saben que cuando uno
+
+(12:44) transmite,
+
+(12:45) piensen en el aire una nube, ¿está bien?
+
+(12:48) Una una red
+
+(12:50) eh
+
+(12:51) y terminales entre los extremos
+
+(12:54) de esa nube. Bueno, la transmisión que
+
+(12:56) yo la visualizo como una sola cosa,
+
+(12:59) en realidad está constituida
+
+(13:01) por tres tramos. El tramo que va desde
+
+(13:04) el dispositivo uno hasta llegar a la
+
+(13:06) red,
+
+(13:07) el tramo dentro de la red y el tramo que
+
+(13:10) va desde el fin de la red, el borde de
+
+(13:13) la red hasta llegar al dispositivo dos.
+
+(13:15) Quiere decir que ahí yo podría
+
+(13:17) diferenciar dos grandes tipos de
+
+(13:19) tecnología que voy a necesitar.
+
+(13:22) Las dos o tres. Las tecnologías que
+
+(13:25) resuelven el acceso
+
+(13:27) y las tecnologías,
+
+(13:28) ¿está bien? Que resuelven el transporte
+
+(13:31) a través de la red. Uno tiene que mirar
+
+(13:33) siempre una comunicación desde esta
+
+(13:34) perspectiva.
+
+(13:36) Obviamente, en los nodos de borde
+
+(13:40) tienen como o los nodos de borde tienen
+
+(13:42) como principal
+
+(13:45) eh acción la de operar como si fuese una
+
+(13:49) especie de transiver o una especie de
+
+(13:51) transductor desde el punto de vista que
+
+(13:54) adecúan una tecnología, la tecnología de
+
+(13:57) acceso, por ejemplo, con la tecnología
+
+(13:59) de transporte. De ahí el nombre
+
+(14:02) gateway.
+
+(14:04) ¿Está bien? Que gateway es un nombre
+
+(14:05) genérico, muchas veces se utiliza para
+
+(14:07) cualquier cosa, pero técnicamente, desde
+
+(14:08) lo estricto tecnológico, el gateway mira
+
+(14:12) para un lado y resuelve una comunicación
+
+(14:14) desde una estructura protocolar, se da
+
+(14:16) vuelta y la resuelve de manera distinta.
+
+(14:19) ¿Me siguen?
+
+(14:22) Disculpen que les pregunte, pero como
+
+(14:23) tengo la presentación
+
+(14:25) Sí, sí.
+
+(14:26) Bueno, eh ese ese concepto se lo ve, por
+
+(14:29) ejemplo,
+
+(14:30) eh en en las tecnologías eh ¿Conocen
+
+(14:34) ustedes alguna tecnología de acceso?
+
+(14:35) ¿Directamente estudiaron alguna
+
+(14:36) tecnología de acceso?
+
+(14:43) Así que le especificaba mientras una
+
+(14:44) tecnología de acceso.
+
+(14:46) Por ejemplo, el protocolo
+
+(14:49) point to point.
+
+(14:51) Bueno, pero eso es una aplicación,
+
+(14:53) digamos es A ver, el point to point
+
+(14:56) es este
+
+(14:58) P2P es un protocolo que está asociado a
+
+(15:02) una manera
+
+(15:03) de eh comunicarnos.
+
+(15:07) ¿Está bien? Lo cual implica que puedo lo
+
+(15:09) lo puedo implementar de una manera
+
+(15:11) alámbrica o inalámbrica.
+
+(15:13) Ahora,
+
+(15:14) la manera de realizarlo es la
+
+(15:15) tecnología. ¿Me seguís lo que te digo?
+
+(15:20) Eh, creo que sí.
+
+(15:21) Tecnologías de acceso, por ejemplo, son
+
+(15:23) ADSL. ¿Ubican esto?
+
+(15:27) Una tecnología que quienes teníamos, por
+
+(15:30) ejemplo,
+
+(15:31) eh eh telefonía pública eh histórica
+
+(15:36) eh en nuestras casas, se utilizaba el
+
+(15:39) par de cobre para llegar con
+
+(15:41) esa tecnología. Son tecnologías que se
+
+(15:43) denominan X X como genérico.
+
+(15:46) ¿Está bien? DSL. Y hay hay varias
+
+(15:48) tecnologías. ADSL era la tecnología de
+
+(15:51) acceso asimétrico que era típico para
+
+(15:53) los abonados residenciales.
+
+(15:56) ¿De acuerdo? Pero así como está esa
+
+(15:57) tecnología, hay un montón de tecnologías
+
+(16:00) que resuelven el acceso. La evolución
+
+(16:03) histórica de esas tecnologías, ¿qué
+
+(16:04) creen que buscaba?
+
+(16:09) Mejorar el acceso al mango, hacerlo cada
+
+(16:12) vez más barato, hacerlo cada vez más
+
+(16:14) rápido y darle la posibilidad de que yo
+
+(16:17) pueda
+
+(16:18) multiplexar
+
+(16:19) N
+
+(16:21) eh mensajes, ¿eh? Generados por N
+
+(16:23) dispositivos en casa del usuario.
+
+(16:26) Esa es la la tendencia y el concepto que
+
+(16:28) se persigue a través de las técnicas de
+
+(16:30) acceso. ¿Para qué todo esto?
+
+(16:32) Bueno, para lograr
+
+(16:35) lo que acá plantea, ¿eh? Generar
+
+(16:37) entradas
+
+(16:38) este eh barreras de entrada bajas, o
+
+(16:41) sea, generar la mejor
+
+(16:45) posibilidad y más barata de conseguir
+
+(16:47) datos a nivel de lo que sería el campo.
+
+(16:50) Tecnologías de eh eh acceso tienen
+
+(16:52) 1,000,
+
+(16:53) ¿de acuerdo? Eh, por ejemplo, eh yo
+
+(16:56) trabajo con el celular, ¿hay una
+
+(16:58) tecnología de acceso en el celular?
+
+(17:01) Cuando cuando ustedes se comunican por
+
+(17:02) telefonía celular.
+
+(17:04) Sí.
+
+(17:06) ¿Cuál es?
+
+(17:08) Los datos móviles y el 5G.
+
+(17:10) Bueno, 5G
+
+(17:12) es el nombre,
+
+(17:14) ¿está bien? Que se da a toda la
+
+(17:15) estructura a través de la red.
+
+(17:19) ¿Me van siguiendo?
+
+(17:20) Pero la tecnología de acceso
+
+(17:23) tiene que ser una tecnología
+
+(17:25) que admita estándares similares a los
+
+(17:28) que se manejan dentro de la red, pero no
+
+(17:30) es
+
+(17:31) necesariamente o o no, digamos, no es la
+
+(17:34) misma tecnología que se utiliza dentro
+
+(17:36) de la red,
+
+(17:37) ¿eh? Aparecen ahí tecnologías del tipo
+
+(17:40) de radiofrecuencia, tecnologías
+
+(17:42) electrónicas que no no vale la pena
+
+(17:43) mencionar los nombres, pero que son las
+
+(17:46) que habilitan a que puedan subirse a la
+
+(17:48) red y luego traficar eh eh
+
+(17:51) eh los datos de la red con la calidad de
+
+(17:53) servicio que corresponda.
+
+(17:57) O sea que hay con esto a a qué voy, a
+
+(17:59) que hay todo un un esfuerzo enorme y va
+
+(18:02) a seguir habiéndolo para abaratar
+
+(18:05) costos,
+
+(18:06) está bien, y para lograr el máximo
+
+(18:08) rendimiento y la mayor cantidad de datos
+
+(18:11) desde el campo o desde donde sea.
+
+(18:15) Porque piensen ustedes que
+
+(18:17) eh alguno podría pensar con razón,
+
+(18:19) decir, bueno, pero no, mira, suponete
+
+(18:21) que yo lo llevo al mundo IT. Bueno,
+
+(18:23) bárbaro. Vos lo puedes llevar al mundo
+
+(18:25) IT, pero hoy por hoy este concepto de
+
+(18:28) interconexión entre redes se da también
+
+(18:31) en ese mundo. Entonces, yo puedo, por
+
+(18:33) ejemplo, ir a un cloud de Amazon, pero
+
+(18:36) tengo que llegar a Amazon.
+
+(18:39) ¿Voy bien? O sea, tengo que llegar a ese
+
+(18:41) a ese cloud o esa granja de servidores o
+
+(18:43) ese clúster de servidores y siempre voy
+
+(18:46) a tener la problemática de un tramo que
+
+(18:48) va a ser acceso para que me pueda subir
+
+(18:51) a una red de transporte que me lleve a
+
+(18:52) ese cloud o a esa eh o ese clúster de
+
+(18:56) servidores.
+
+(18:57) Eh, por ejemplo, si ustedes colocan el
+
+(18:59) data center,
+
+(19:01) está bien, ubican el data center como el
+
+(19:03) lugar donde, por ejemplo, hay un nodo o
+
+(19:06) un clúster eh no sé, de Visa,
+
+(19:09) ¿está bien? Bueno, yo tengo que llegar
+
+(19:11) hasta ahí. Y, de hecho, cuando uno
+
+(19:12) contrata el servicio,
+
+(19:14) una de las cosas este que más se va se
+
+(19:17) valora entre un data center y el otro
+
+(19:20) es de qué manera resuelven el acceso
+
+(19:23) al data center desde el lugar donde yo
+
+(19:26) estoy
+
+(19:27) o donde están mis oficinas o aún si se
+
+(19:30) vinculan entre data centers
+
+(19:32) eh eh con eh se vinculan data centers en
+
+(19:35) en entre sí.
+
+(19:38) ¿Se entiende lo que digo? O sea, quiero
+
+(19:39) que vean de que el concepto este
+
+(19:41) de los datos tiene toda una problemática
+
+(19:44) enorme
+
+(19:45) que es donde más, les diría que es
+
+(19:47) prácticamente donde más fuego se le
+
+(19:48) pone.
+
+(19:50) Eh, los escucho. ¿Alguna apreciación?
+
+(19:52) ¿Algo que me quieran comentar?
+
+(20:00) ¿No? Bueno. ¿Alguien trabaja con data
+
+(20:02) centers?
+
+(20:06) [resoplido]
+
+(20:06) Yo trabajo, profe.
+
+(20:08) ¿Sí? Eh, ¿qué en en qué data center
+
+(20:10) trabajas?
+
+(20:12) En el de la facultad.
+
+(20:15) Bien. Bueno.
+
+(20:19) Bárbaro.
+
+(20:20) Eh, ¿reconocés esto que estoy planteando
+
+(20:23) las tecnologías de acceso, etcétera,
+
+(20:24) etcétera.
+
+(20:26) Eh, sí, sí. Por ahí es eh es un poco más
+
+(20:30) general como lo estás explicando vos,
+
+(20:32) pero sí, sí, total.
+
+(20:35) Bueno, perfecto.
+
+(20:37) Entonces, barrera de entrada baja,
+
+(20:39) obviamente
+
+(20:41) eh bueno, menos intermediarios, esto
+
+(20:43) depende acá, por ejemplo, el concepto
+
+(20:45) intermediario este bueno, va a depender
+
+(20:47) de como yo pueda resolver
+
+(20:50) la manera en que capturo el dato, ¿eh?
+
+(20:52) No hay aprendizaje si no hay dato.
+
+(20:54) Entonces, esto es eh fundamental y
+
+(20:57) bueno, obviamente acá está
+
+(20:59) el dato como elemento este activo, ¿sí?
+
+(21:04) Fíjense que la idea de transformación
+
+(21:05) digital plantea uso de nuevas
+
+(21:07) tecnologías digitales y aparece un poco
+
+(21:09) lo que estábamos viendo, ¿no? O sea, por
+
+(21:11) un lado cuestiones de acceso,
+
+(21:14) por el otro lado cuestiones de fuentes,
+
+(21:16) por ejemplo las redes sociales, el móvil
+
+(21:18) mismo que tendría la las dos maneras,
+
+(21:20) digamos, o estaría dentro de estas dos
+
+(21:21) cosas que estamos planteando, el tema de
+
+(21:23) cómo resuelve el acceso y a su vez como
+
+(21:25) fuente dadora, todo el tema de
+
+(21:27) analítica, fíjense en esto, dispositivos
+
+(21:30) en bebidos y acá incorporaría qué idea,
+
+(21:33) y la idea del IoT.
+
+(21:36) ¿Está? Entonces, hoy quien analiza
+
+(21:39) negocios
+
+(21:41) tiene muy expandida la posibilidad
+
+(21:43) respecto de qué es lo que pueden llegar
+
+(21:46) a procesar. ¿Por qué? Y un poco lo que
+
+(21:48) yo hablaba con algunos de ustedes la
+
+(21:50) otra vez. Hoy se te amplía la base, se
+
+(21:53) hace absolutamente masiva
+
+(21:55) la base
+
+(21:57) que tiene que ver con los datos que yo
+
+(21:59) puedo capturar del medio.
+
+(22:01) ¿Mmm?
+
+(22:02) Bueno,
+
+(22:03) eh
+
+(22:05) acá, por ejemplo, plantea también
+
+(22:06) grandes mejoras del negocio, mejor
+
+(22:08) experiencia del cliente. Cuando dice
+
+(22:09) mejor experiencia del cliente, se basa
+
+(22:11) en la idea de fidelización del cliente,
+
+(22:15) del cliente no solo desde el punto de
+
+(22:17) vista de lo que él consume, sino de cómo
+
+(22:19) se le define
+
+(22:21) lo que él necesita, ¿no? Ahí hay como
+
+(22:23) una capacidad de selectividad hoy en día
+
+(22:26) muchísimo más alta este que antes.
+
+(22:31) Bueno, tecnologías que están asociadas a
+
+(22:33) cuando hablamos de eh
+
+(22:36) industria 4.0, ¿hm? Entonces, acceso
+
+(22:40) móvil e internet, obvio.
+
+(22:42) Internet entendida siempre,
+
+(22:44) está bien, como eh una red este
+
+(22:47) cooperativa
+
+(22:49) sin gestión,
+
+(22:51) por eso adolece de normativa, lo que
+
+(22:53) discutíamos un poquito antes,
+
+(22:55) ¿de acuerdo? Y como fundamentalmente
+
+(22:58) como red de transporte.
+
+(23:01) ¿Está bien?
+
+(23:02) La idea de red de transporte estaba
+
+(23:04) basada en dos premisas fundamentales.
+
+(23:06) Primero,
+
+(23:08) que es la red que a nivel mundial tiene
+
+(23:10) mayor capilaridad.
+
+(23:12) ¿Qué entendían por capilaridad?
+
+(23:21) ¿Se acuerdan de capilaridad? Capilaridad
+
+(23:25) es la cantidad máxima de nodos que tiene
+
+(23:29) una red.
+
+(23:31) Y esto está íntimamente ligado con
+
+(23:34) cuestiones, por ejemplo, de calidad de
+
+(23:35) servicio. Si bien no define solo la
+
+(23:38) capilaridad, la calidad de servicio,
+
+(23:39) porque internet
+
+(23:40) tiene una capilaridad enorme, pero
+
+(23:42) adolece de otras cuestiones que hacen a
+
+(23:45) la calidad de servicio,
+
+(23:47) ¿eh? Por ejemplo, que es no orientada a
+
+(23:49) la conexión, por lo tanto se pueden
+
+(23:51) perder mensajes,
+
+(23:53) ¿eh?
+
+(23:53) Pero desde el punto de vista de la
+
+(23:55) capilaridad
+
+(23:56) es eh fundamental.
+
+(23:59) El otro aporte de la IT de la internet
+
+(24:03) es el concepto de la ubicuidad,
+
+(24:07) que es fundamental en una red. ¿Y esto
+
+(24:08) qué implica? Bueno,
+
+(24:11) ¿desde dónde puedo levantar datos?
+
+(24:13) ¿Desde dónde puedo eh
+
+(24:15) tener la interconexión más más remota?
+
+(24:19) Y
+
+(24:20) con el tema de la internet también acá
+
+(24:23) es la red que tiene mayor ubicuidad
+
+(24:24) posible, que llega a más lugares.
+
+(24:26) Obviamente, para poder llegar a más
+
+(24:29) lugares y multiplicar esta este concepto
+
+(24:31) de ubicuidad,
+
+(24:33) entran a jugar fuertemente las
+
+(24:34) tecnologías de acceso.
+
+(24:45) parque nacional que creo que lo ponía el
+
+(24:47) otro día como ejemplo, con alguno donde
+
+(24:48) no puedo eh hacer una instalación de
+
+(24:51) fibra óptica y no me queda y y y
+
+(24:53) necesito internet,
+
+(24:55) ¿está bien? Porque hay escaladores,
+
+(24:57) porque están los guardaparques o por lo
+
+(24:59) que sea, tiene que haber una tecnología
+
+(25:01) de acceso que me permita vincularme con
+
+(25:04) el nodo más cercano
+
+(25:05) de la internet, que en ese caso sería el
+
+(25:07) acceso satelital.
+
+(25:09) ¿Me siguen bien?
+
+(25:14) ¿Se entiende?
+
+(25:17) Sí, sí.
+
+(25:18) No hay
+
+(25:18) Sí, sí.
+
+(25:19) Perfecto.
+
+(25:20) Eh también aparece acá a nivel de eh la
+
+(25:24) obtención de datos en todo lo que sería
+
+(25:27) la interconexión
+
+(25:29) este con con internet, vamos a poner así
+
+(25:31) como ejemplo, el desarrollo de las API.
+
+(25:35) ¿Recuerdan qué es una API?
+
+(25:40) La interfaz que presenta una aplicación.
+
+(25:43) La interfaz para qué, es correcto lo que
+
+(25:46) decís, pero para qué.
+
+(25:47) para programación.
+
+(25:48) Sí, la es programable, es programación,
+
+(25:50) pero básicamente que
+
+(25:51) Para que un servicio externo se conecte
+
+(25:53) a ella. Es básicamente como un manual
+
+(25:55) que dice
+
+(25:57) Exacto eh exactamente. Permite la
+
+(25:59) interconexión,
+
+(26:01) ¿está bien? Con servicios externos.
+
+(26:03) El el desarrollo de API
+
+(26:05) eh progresó muchísimo y hoy cuando uno,
+
+(26:09) por ejemplo, quiere acceder a algún tipo
+
+(26:12) de aplicación, ¿está bien? Una de las
+
+(26:14) cosas de alguna de las primeras cosas
+
+(26:16) que se fijas en el tema de si tengo
+
+(26:18) posibilidad de generar API transparentes
+
+(26:20) o si tengo que programar determinadas
+
+(26:22) API.
+
+(26:23) ¿Está bien? Ehm
+
+(26:27) la idea de API se ve fundamentalmente en
+
+(26:30) el concepto del middleware. ¿Se acuerdan
+
+(26:32) el término este?
+
+(26:37) Sí.
+
+(26:38) ¿Mmm?
+
+(26:39) Lo lo que ponemos para autentificación,
+
+(26:40) por ejemplo. Con el middleware que
+
+(26:42) autentifica.
+
+(26:44) Sí. Digamos, es una de de de las
+
+(26:46) funciones, pero básicamente, ¿qué es un
+
+(26:48) middleware?
+
+(26:51) Es una plataforma
+
+(26:53) que unifica estructuras protocolares.
+
+(26:58) Eh Eh Los middleware se fueron
+
+(27:00) desarrollando fuertemente también a a
+
+(27:01) partir de la Internet. ¿Por qué? Por la
+
+(27:04) profusión, por ejemplo, de tecnologías
+
+(27:06) de acceso.
+
+(27:07) Dada esta pretensión de que la Internet
+
+(27:09) llegue de desde cualquier lugar y con
+
+(27:11) diferentes tipos de tecnología, en algún
+
+(27:14) momento llegas a un nodo,
+
+(27:16) ¿está bien? Y llegas con
+
+(27:18) este protocolarizaciones absolutamente
+
+(27:21) diferentes, con dispositivos diferentes
+
+(27:23) y hay que hacer una readecuación,
+
+(27:26) ¿está bien? Para que el servicio que va
+
+(27:28) a ser el destino
+
+(27:30) de de de de esa aplicación que se está
+
+(27:32) diseñando pueda tener interpretación
+
+(27:34) transparente para cualquiera de ellos.
+
+(27:37) ¿Se entiende?
+
+(27:41) Bueno, todo lo que tiene que ver con el
+
+(27:43) acceso móvil está asociado a la idea de
+
+(27:46) ubicuidad,
+
+(27:47) ¿eh? Y este eh también fuertemente
+
+(27:51) asociado a la idea a la idea de la
+
+(27:53) capilaridad.
+
+(27:54) Eh La capilaridad eh puede ser extensa,
+
+(27:58) puede ser tener una alta capilaridad y,
+
+(28:00) sin embargo, estar en un lugar
+
+(28:02) muy alejado o remoto y, bueno, tener
+
+(28:06) empezar a tener algún tipo de
+
+(28:07) inconvenientes. Y, bueno, ahí lo que
+
+(28:09) salta en general es la tecnología de de
+
+(28:11) acceso satelital, pero hay aplicaciones
+
+(28:14) que quedan fuertemente impactadas. ¿Por
+
+(28:15) qué?
+
+(28:22) ¿Por qué les parece?
+
+(28:24) ¿Cuál es el peor enemigo
+
+(28:27) de la conexión satelital?
+
+(28:30) Las nubes.
+
+(28:31) ¿Las?
+
+(28:33) Onda, ahí en el cielo, cuando la
+
+(28:35) ionósfera está
+
+(28:36) Sí, bueno, eso es verdad, pero vamos a
+
+(28:40) suponer que estamos en condiciones de
+
+(28:41) normalidad.
+
+(28:42) El problema más grave es la latencia.
+
+(28:44) Ah, la latencia.
+
+(28:46) ¿Hm?
+
+(28:46) Ese digamos el problema grave que para
+
+(28:48) determinadas aplicaciones sensibles, ¿se
+
+(28:51) acuerdan del término sensibles?
+
+(28:53) Sensibles eh las afecta, pero ahí
+
+(28:57) siempre se utiliza la teoría del vaso
+
+(28:59) este medio lleno.
+
+(29:01) ¿Hm? O sea, el vaso medio vacío.
+
+(29:04) Pero bueno,
+
+(29:05) aparece ahí todo el tema ese entonces lo
+
+(29:08) que acá diría acceso móvil a internet.
+
+(29:11) Otras tecnologías fundamentales, bueno,
+
+(29:13) el cloud computing
+
+(29:15) está bien hoy asumido
+
+(29:17) este prácticamente y en Argentina hoy
+
+(29:19) hay un problemita todavía con el tema
+
+(29:21) del cloud, sobre todo en usuarios medios
+
+(29:23) para abajo,
+
+(29:25) que en función de la situación económica
+
+(29:28) eh entrar a a un servicio de cloud trae
+
+(29:32) aparejado un problema
+
+(29:34) no técnico, que es el problema del
+
+(29:36) mantenimiento. ¿Está bien? De un abono
+
+(29:38) de mantenimiento. Hoy en general,
+
+(29:40) hablemos hasta situaciones de gobierno,
+
+(29:42) municipalidades, etcétera, etcétera,
+
+(29:45) no quieren engancharse ni quieren
+
+(29:47) digamos este quedar atado a un abono de
+
+(29:50) mantenimiento. Esto como para darle un
+
+(29:52) poco de color a lo que estamos hablando,
+
+(29:54) ¿eh? No tiene que ver con con lo
+
+(29:56) técnico.
+
+(29:57) Acá también de vuelta, fíjense el tema
+
+(29:59) del cloud, que es una solución
+
+(30:01) importante porque es algo así como
+
+(30:04) adoptar el concepto de data center en
+
+(30:06) forma transversal,
+
+(30:08) ¿eh?
+
+(30:09) Eh, habla de un acceso desde cualquier
+
+(30:12) sitio,
+
+(30:14) ¿eh? Y un pago eh por uso. Obviamente
+
+(30:17) hoy una solución, supónganse ustedes una
+
+(30:19) solución inteligente
+
+(30:21) con cámaras inteligentes, ¿está bien?
+
+(30:23) Como aplicando algún tipo de
+
+(30:25) inteligencia artificial inferencial,
+
+(30:27) algo hablamos creo de esto la otra vez,
+
+(30:30) este eh a través de las cámaras
+
+(30:33) eh una solución local
+
+(30:36) sale entre un 25 y un 40% más cara que
+
+(30:39) una solución a través de un cloud.
+
+(30:42) ¿Está bien? Y teniendo la problemática
+
+(30:45) que si aplico la solución local tengo
+
+(30:48) que generar un contexto que garantice la
+
+(30:51) funcionalidad. ¿Cuáles son esos
+
+(30:52) parámetros de contexto que te garantizan
+
+(30:55) cuando vas a un cloud?
+
+(31:00) El acuerdo de servicio.
+
+(31:03) Sí, perfecto, un acuerdo de servicio. ¿Y
+
+(31:05) qué implica básicamente? ¿Qué cuestiones
+
+(31:07) contextuales? Lo que hablamos más de una
+
+(31:10) vez.
+
+(31:10) El uptime, la seguridad.
+
+(31:12) Correcto, el tema de eh tener UPS este
+
+(31:16) montadas, el tema de tener eh grupos
+
+(31:18) electrógenos montados, el tema de tener
+
+(31:21) detección de incendio, el tema de la de
+
+(31:23) la seguridad como vos bien planteás.
+
+(31:25) ¿Está bien? O sea, todos estándares que
+
+(31:28) hacen
+
+(31:29) que se pueda garantizar una determinada
+
+(31:31) calidad de servicio. Ahora miren esto,
+
+(31:33) ¿no?
+
+(31:34) Eh, yo puedo garantizar absolutamente
+
+(31:36) todo.
+
+(31:38) Eh, puedo utilizar una red corporativa
+
+(31:41) en lugar de la internet.
+
+(31:43) ¿Está bien? Pagando obviamente bastante
+
+(31:44) más. Eh, una red corporativa.
+
+(31:48) Puedo tener un acceso a ese a ese nodo,
+
+(31:51) digamos de la red corporativa, poner el
+
+(31:53) microcentro
+
+(31:55) eh con una alta calidad de servicio.
+
+(31:57) Pero del otro lado de la red tengo que
+
+(31:59) bajar con una tecnología de acceso.
+
+(32:02) ¿Está bien?
+
+(32:04) La comunicación siempre es un conjunto
+
+(32:05) de segmentos donde
+
+(32:08) en definitiva la calidad del servicio lo
+
+(32:10) determina el segmento más pobre.
+
+(32:13) Pobre desde el punto de vista
+
+(32:14) tecnológico me refiero, ¿no? El que
+
+(32:16) tenga menor calidad de servicio.
+
+(32:18) Si el usuario si el usuario está en un
+
+(32:22) lugar donde tiene una problemática con
+
+(32:24) la tecnología de acceso porque no hay en
+
+(32:27) el lugar
+
+(32:28) o porque no tiene accesibilidad y lo
+
+(32:30) único que tiene es el tema de la eh
+
+(32:33) tecnología este satelital, queda todo
+
+(32:36) impactado
+
+(32:37) ese tema. Y este es un y algo que uno
+
+(32:39) debe permanentemente tener en mente
+
+(32:42) cuando propone estos modelos este de
+
+(32:44) tipo pizarrón.
+
+(32:46) ¿Eh? Como yo siempre les digo, en el
+
+(32:47) pizarrón funciona todo.
+
+(32:48) Pero en la realidad vos
+
+(32:50) empresas que terminan no adoptando este
+
+(32:53) modelo en función de la aplicación
+
+(32:55) estamos hablando, ¿no? Eh bueno, en
+
+(32:57) función de estas problemáticas. Cuando
+
+(32:59) digo en función de la aplicación me
+
+(33:01) refiero ponerle de que vos querés eh
+
+(33:03) tener base de datos y querés poner un
+
+(33:06) chatbot eh o lo que sea, ponerle para lo
+
+(33:09) que sería un un call center,
+
+(33:11) donde el tema de la calidad de servicio
+
+(33:13) queda muy impactado y necesita una
+
+(33:14) calidad de servicio plana de extremo
+
+(33:17) a extremo.
+
+(33:18) ¿Me siguen bien?
+
+(33:23) Sí, sí.
+
+(33:23) Preguntas hasta acá, ¿alguien quiere
+
+(33:25) aportar algo más? Que conozca.
+
+(33:30) ¿No? Bueno.
+
+(33:32) Ehm
+
+(33:34) todo lo que tiene que ver con eh la
+
+(33:37) parte de eh robótica y resolución de los
+
+(33:40) accesos,
+
+(33:43) todo el tema de lo que serían las redes,
+
+(33:46) ¿hm?
+
+(33:47) Como elemento dador, ¿no? Respecto de
+
+(33:50) diferentes datos. Todo lo que tiene que
+
+(33:52) ver con el blockchain ya entendido no
+
+(33:56) solo como elemento transaccional, sino
+
+(33:58) básicamente como lo que es, son
+
+(34:00) estructuras algorítmicas, digamos, que
+
+(34:02) dotan de este seguridad,
+
+(34:06) ¿eh? A a lo que sea la la la
+
+(34:08) transacción.
+
+(34:10) El impacto de la impresión 3D fue enorme
+
+(34:13) porque descentraliza los procesos de eh
+
+(34:16) producción fundamentalmente y fideliza
+
+(34:19) que lo que yo este voy a necesitar,
+
+(34:22) aparte como pertenece al mundo digital
+
+(34:25) puro eh puede ser operada en forma
+
+(34:28) remota, pero esto es casi una
+
+(34:30) una una perogrullada.
+
+(34:33) Herramientas como, bueno, inteligencia
+
+(34:35) artificial, Big Data, analytics. Fíjense
+
+(34:38) que acá es como que me voy arriba de lo
+
+(34:39) que sería las las las capas de los
+
+(34:42) modelos de resolución de procesos,
+
+(34:45) el tema de la eh protección, ¿hm?
+
+(34:49) Protección
+
+(34:50) eh basado fundamentalmente en
+
+(34:52) criptografía
+
+(34:54) y el tema de la biometría también, pero
+
+(34:57) no son los únicos elementos. Aquí habla
+
+(34:59) de seguridad y cifrado. ¿Qué diferencia
+
+(35:01) hay entre seguridad y cifrado?
+
+(35:07) Cifrado es es encriptar la información,
+
+(35:09) seguridad es que no pueda ser el sistema
+
+(35:10) más allá de que la información esté
+
+(35:12) encriptada, ¿no?
+
+(35:14) Sí, ah bueno, cifrado es correcto, es
+
+(35:16) encriptar.
+
+(35:17) Es perfecto.
+
+(35:18) Y seguridad ¿qué es?
+
+(35:23) Bueno, yo creo que puede abarcar el tema
+
+(35:25) de del acceso,
+
+(35:27) o sea, no solo que no se pueda mover,
+
+(35:30) integridad también.
+
+(35:33) Bien, acá justamente preguntaba eso por
+
+(35:35) lo siguiente. Seguridad estrictamente
+
+(35:38) es que no se pierdan mensajes.
+
+(35:42) Todo el otro tiene que ver con la
+
+(35:44) protección.
+
+(35:48) ¿Está? Un elemento, por ejemplo,
+
+(35:51) de este
+
+(35:53) seguridad son todos los protocolos, ¿eh?
+
+(35:57) Que vos eh colocás, digamos, a nivel de
+
+(35:59) mensaje
+
+(36:01) justamente para ver del otro lado
+
+(36:05) si lo que tiene que llegar llega como
+
+(36:07) debe llegar, en orden, etcétera,
+
+(36:09) etcétera.
+
+(36:10) ¿Eh? Más allá que después uno hable de
+
+(36:13) seguridad eh por hábito y costumbre, por
+
+(36:15) uso y costumbre.
+
+(36:17) ¿De acuerdo? Pero hay como una
+
+(36:18) diferenciación ahí infinita.
+
+(36:20) Bueno, todo el tema de realidad
+
+(36:21) aumentada, la realidad virtual,
+
+(36:23) el concepto de computación distribuida.
+
+(36:26) Históricamente la computación cómo fue.
+
+(36:32) Centralizada.
+
+(36:33) Centralizada. ¿Cómo se llamaban?
+
+(36:36) ¿Se acuerdan de ese modelo? Lo lo
+
+(36:37) vieron, lo estudiaron en la
+
+(36:38) ¿Eh?
+
+(36:40) El mainframe.
+
+(36:40) Correcto, el mainframe.
+
+(36:43) Paradójicamente hoy bueno, ¿saben que
+
+(36:46) digamos la los sistemas pueden ser
+
+(36:49) catalogados respecto de la distribución,
+
+(37:01) entre ambos.
+
+(37:03) ¿De acuerdo?
+
+(37:05) Eh, hoy la computación básicamente es
+
+(37:09) este distribuida.
+
+(37:11) ¿De acuerdo? Y lo que impulsa o lo que
+
+(37:13) impulsó fuertemente la distribución
+
+(37:16) está es la remotización.
+
+(37:19) Y la remotización es solventada
+
+(37:22) por el desarrollo
+
+(37:23) enorme y fundamental de las redes. Yo
+
+(37:26) termino casi siempre con el tema de
+
+(37:27) redes para que vean la fortaleza que
+
+(37:31) tiene hoy en día contar con redes
+
+(37:34) que sean
+
+(37:36) seguras, que estén protegidas,
+
+(37:39) ¿está bien? Y que tengan una alta
+
+(37:41) tolerancia al fallo.
+
+(37:44) Y por último, fíjense qué es lo que
+
+(37:46) caracteriza también, digamos, a todo
+
+(37:48) este cambio conceptual, que sería el
+
+(37:51) concepto de
+
+(37:53) internet de las cosas. Acá con una
+
+(37:55) definición media rara, ¿no? Dispositivos
+
+(37:56) que envían datos sin intervención
+
+(37:58) humana. Bueno, sí, son dispositivos
+
+(38:00) técnicos.
+
+(38:02) ¿Está?
+
+(38:03) Bien.
+
+(38:04) Preguntas.
+
+(38:07) Bueno, cuando hablamos de 4.0 hablamos
+
+(38:10) de estos ejes.
+
+(38:12) ¿Hm?
+
+(38:13) Bueno, nuevos competidores, no les voy a
+
+(38:15) leer algo que
+
+(38:17) que ya que ya saben. Nuevos servicios,
+
+(38:19) sustitución de servicios.
+
+(38:22) Hm.
+
+(38:25) Perfecto.
+
+(38:27) El consumo se parte ahora, experiencia
+
+(38:29) del cliente, hiperpersonalización, lo
+
+(38:31) que yo les planteaba, por ejemplo, de o
+
+(38:34) lo que denominaba fidelización, como
+
+(38:36) históricamente se
+
+(38:38) denominó.
+
+(38:40) Y
+
+(38:41) cada vez más los servicios tienden a ser
+
+(38:45) eh abiertos
+
+(38:46) desde perspectiva,
+
+(38:48) está bien,
+
+(38:50) de que pueden ser utilizados este por
+
+(38:53) cualquiera. Que sea abierto no quiere
+
+(38:54) decir que sea gratuito.
+
+(38:57) Es el concepto de red pública.
+
+(39:00) ¿Qué entienden por una red pública?
+
+(39:08) En internet, como todos.
+
+(39:11) ¿Es gratuita?
+
+(39:15) No.
+
+(39:16) No.
+
+(39:16) No.
+
+(39:18) Por ejemplo,
+
+(39:20) ¿por qué no es gratuita?
+
+(39:23) Porque tiene
+
+(39:24) Tenés que pagar el acceso.
+
+(39:25) Tenés que pagar el
+
+(39:27) Correcto. Bueno, el concepto de
+
+(39:30) históricamente
+
+(39:31) eh se ha confundido muchas veces el
+
+(39:34) concepto de red pública
+
+(39:36) eh con el concepto de si es gratuita o
+
+(39:38) no gratuita, ¿eh? De hecho, la red de
+
+(39:40) telefonía,
+
+(39:42) la red de telefonía histórica
+
+(39:45) si eh se la denomina eh red de telefonía
+
+(39:48) pública.
+
+(39:51) Es pública porque la puede utilizar
+
+(39:53) cualquiera, siempre y cuando pague.
+
+(39:56) ¿Eh? Ese sería el el el el concepto.
+
+(40:00) Entonces, las aplicaciones hoy tienden a
+
+(40:02) ser públicas.
+
+(40:04) ¿Eh? Y la tendencia, obviamente, es que
+
+(40:07) el costo sea este cada vez menor,
+
+(40:09) dependiendo un poco también de lo que
+
+(40:10) estemos hablando. Eh acá pone el ejemplo
+
+(40:12) de Netflix, pone Spotify, etcétera.
+
+(40:17) Bien, lo que se busca es básicamente,
+
+(40:21) está bien, ser más eficientes. Bueno,
+
+(40:23) obviamente nuevos mercado, crear nuevos
+
+(40:25) modelos. En la creación de nuevos
+
+(40:27) modelos
+
+(40:28) hay como una cuestión implícita dentro
+
+(40:31) de lo que sería la propia tecnología. La
+
+(40:33) idea es que los propios eh nuevos
+
+(40:37) dispositivos y procesos
+
+(40:39) puedan aprender de la experiencia.
+
+(40:41) Ahora,
+
+(40:43) ¿qué sería la experiencia en los nuevos
+
+(40:44) procesos?
+
+(40:47) Sea es
+
+(40:48) generar [resoplido]
+
+(40:49) nuevos datos a de los datos que ya
+
+(40:52) tenías. Si la experiencia lo definimos
+
+(40:53) antes como una colección de datos, ¿está
+
+(40:56) bien? Bueno, el aprendizaje
+
+(40:59) a partir de la experiencia
+
+(41:01) es procesar los datos que tengo y
+
+(41:03) generar nuevos datos, los cuales
+
+(41:05) permiten un nuevo procesamiento y así
+
+(41:08) con un escalonamiento absolutamente
+
+(41:11) piramidal.
+
+(41:12) ¿Qué diferencia hay entre dato y
+
+(41:14) metadato?
+
+(41:17) A los chicos que cursaban ciencia de
+
+(41:18) datos seguramente lo conocen mejor que
+
+(41:19) yo.
+
+(41:26) ¿Qué les parece?
+
+(41:35) En un ejemplo típico,
+
+(41:36) yo tomo una imagen con una cámara
+
+(41:39) y puedo plantear que hay un auto.
+
+(41:43) El auto es el dato,
+
+(41:45) ¿de acuerdo? Pasó a tal hora determinado
+
+(41:47) auto. Sin embargo, el procesamiento de
+
+(41:50) la imagen de ese dato
+
+(41:53) me [carraspeo] deviene en nuevos
+
+(41:55) datos
+
+(41:56) que son elementos
+
+(41:59) que
+
+(42:00) están agregados, pero relacionados entre
+
+(42:02) sí terminan dándome el concepto auto.
+
+(42:04) Por ejemplo, ¿cuál?
+
+(42:09) ¿Qué tipo de cámara usaste? ¿Qué
+
+(42:10) filtros?
+
+(42:11) No, eso no, porque eso sería inherente
+
+(42:13) al dispositivo. Yo estoy hablando del
+
+(42:15) dato auto.
+
+(42:19) ¿Qué te entrega la cámara? ¿Nada más que
+
+(42:20) el dato auto y la imagen del auto?
+
+(42:23) ¿O la cámara que tiene agente de
+
+(42:25) inteligencia
+
+(42:27) te genera te craquea y te genera nuevos
+
+(42:29) datos
+
+(42:31) que están embebidos en el dato auto?
+
+(42:35) Te genera nuevos datos
+
+(42:38) que sería esta idea de metadato.
+
+(42:40) ¿Qué sería como el modelo, el color?
+
+(42:42) Exactamente. Sería el color, el modelo,
+
+(42:46) si hay un conductor, si hay acompañante,
+
+(42:49) si tiene el cinturón puesto,h
+
+(42:53) cuál es la patente.
+
+(42:55) ¿Me van siguiendo bien?
+
+(42:58) Y esto
+
+(43:00) a su vez
+
+(43:01) me permitiría que
+
+(43:03) generando, relacionando entre sí esos
+
+(43:07) metadatos
+
+(43:08) puedan llegar a aparecer
+
+(43:10) nuevos este metadatos del metadato, o
+
+(43:13) sea, el metadato se transforma en dato,
+
+(43:16) nuevos metadatos que me lleven a una
+
+(43:18) nueva situación
+
+(43:20) de aprendizaje que implicaría que
+
+(43:22) aparezcan datos nuevos, n datos nuevos.
+
+(43:26) ¿Todo bien?
+
+(43:27) Y esto obviamente impactaría después en
+
+(43:29) todo lo que tiene que ver con con la
+
+(43:31) parte de analytics o de del análisis de
+
+(43:34) lo que yo puedo hacer y un poco lo que
+
+(43:35) yo le planteaba creo también, podrían
+
+(43:38) aparecer nuevas hipótesis.
+
+(43:41) Yo podría plantear, che, mira, en esta
+
+(43:43) ruta hay determinados accidentes y si lo
+
+(43:46) único que tengo son datos de autos,
+
+(43:48) simplemente autos,
+
+(43:50) puedo decir, bueno, hago una
+
+(43:52) especulación
+
+(43:54) y puedo plantear una hipótesis que diga,
+
+(43:56) ah, mira, los accidentes son debidos
+
+(43:59) a los autos de tal característica.
+
+(44:02) Pero si yo genero metadatos respecto de
+
+(44:05) ese dato, aparecen nuevas hipótesis. Yo
+
+(44:07) podría decir, no, mira, acá el problema
+
+(44:10) que radica en que la mayoría de los
+
+(44:11) accidentes están producidos por
+
+(44:14) situaciones de que el conductor eh no
+
+(44:17) sé, eh genera determinado tipo de de de
+
+(44:19) maniobra o está sin el cinturón, vamos a
+
+(44:21) suponer el caso de muertes.
+
+(44:23) ¿De acuerdo? Vuelvo para atrás. Las
+
+(44:25) muertes provocadas en esta ruta están
+
+(44:28) fuertemente asociadas al uso de autos de
+
+(44:30) tal tipo.
+
+(44:31) Hipótesis uno, listo. Si yo craqueo y
+
+(44:34) genero metadatos, la hipótesis puede
+
+(44:37) evolucionar y decir, bueno, ojo, está
+
+(44:40) dado con determinados automóviles, pero
+
+(44:42) específicamente cuando los conductores
+
+(44:44) vienen sin cinturón de seguridad. ¿Se
+
+(44:46) comprende?
+
+(44:51) Sí.
+
+(44:53) Esto este idea así muy general es lo que
+
+(44:56) implicaría esta idea de que crear de
+
+(44:58) alguna manera nuevos modelos acá llevado
+
+(45:01) a la idea de negocio, ¿no?
+
+(45:03) Que tiene que ver con este con este eh
+
+(45:05) concepto. Bueno, ámbitos de de
+
+(45:07) actuación,
+
+(45:10) ámbitos generales.
+
+(45:15) Un poco es un poco más de lo que de lo
+
+(45:18) que estuvimos viendo.
+
+(45:21) Profe.
+
+(45:21) Sí.
+
+(45:22) Perdón, entonces con respecto a lo que
+
+(45:24) dijo antes, la experiencia dijo que era
+
+(45:28) cuando se generaban nuevos datos
+
+(45:30) Correcto.
+
+(45:30) a partir de los datos anteriores, como
+
+(45:32) un ciclo, digamos.
+
+(45:34) Correcto.
+
+(45:35) Que si vos te pones a pensar, es un poco
+
+(45:37) lo que nos pasa a nosotros.
+
+(45:39) Lo que pasa que nosotros hablamos más de
+
+(45:40) hechos que de datos. Es un tema de
+
+(45:43) granularidad conceptual.
+
+(45:47) ¿Entendés lo que te quiero decir?
+
+(45:50) Uno dice,
+
+(45:52) mirá,
+
+(45:53) por la experiencia que yo tengo,
+
+(45:55) en el laburo cuando hacés tal cosa te
+
+(45:57) echan.
+
+(46:00) Pensamos en esa tal cosa,
+
+(46:02) en ese proceso, en esa tarea.
+
+(46:05) No lo vemos como un dato, aunque muchas
+
+(46:07) veces uno dice, mira, un dato de la
+
+(46:08) realidad es tal cosa, pero nuestra
+
+(46:10) granularidad
+
+(46:13) en la vida cotidiana está más asociada a
+
+(46:15) la idea de tareas, este hechos que que
+
+(46:19) que se suceden.
+
+(46:20) El concepto de dato habría que llevarlo
+
+(46:23) desde los dispositivos que nosotros
+
+(46:25) analizamos un poco a esa idea.
+
+(46:28) ¿Me explico bien?
+
+(46:30) Sí, sí, perfecto.
+
+(46:31) ¿Hm?
+
+(46:33) Bueno,
+
+(46:35) obviamente
+
+(46:36) al haber tanta profusión de herramientas
+
+(46:39) y al ampliar tanto el campo,
+
+(46:41) bueno, obviamente no hay recetas
+
+(46:44) universales respecto de esto, sino que
+
+(46:47) son más bien
+
+(46:48) modelos a medida.
+
+(46:51) ¿Está bien? Resoluciones a medida, por
+
+(46:54) eso la profusión de aplicaciones que hay
+
+(46:56) y que va habiendo cada vez más.
+
+(46:59) Justamente por esta idea de que uno cada
+
+(47:02) vez más necesita entender
+
+(47:06) cuáles son los datos que maneja la la eh
+
+(47:09) la situación, la aplicación que a mí me
+
+(47:11) hace falta y poder afinarlo
+
+(47:14) en en extremo. Hoy estamos en el modelo
+
+(47:17) en los modelos en este sentido, en el
+
+(47:19) sentido que que de de lograr
+
+(47:22) aplicaciones en función de estas
+
+(47:23) situaciones que uno denominaría
+
+(47:25) denominaría legacy.
+
+(47:27) ¿Entienden este término? ¿Conocen este
+
+(47:29) término?
+
+(47:32) Sí, lo lo obsoleto que se sigue usando.
+
+(47:34) ¿Cómo?
+
+(47:36) Legacy es algo que está obsoleto, pero
+
+(47:37) que se sigue usando porque reemplazarlo
+
+(47:39) es más caro.
+
+(47:40) Sí, y fundamentalmente que es dedicado.
+
+(47:44) ¿Está? Que es específico.
+
+(47:47) Contra los que son legacy dedicado,
+
+(47:50) particularizado
+
+(47:52) están los universales.
+
+(47:54) Hoy estamos más
+
+(47:56) eh más
+
+(47:57) fuertemente volcados en lo que serían
+
+(47:59) modelos particularizados.
+
+(48:02) Está bien, por eso no hay recetas
+
+(48:04) universales. Hoy hoy esto parecería como
+
+(48:06) muy obvio,
+
+(48:07) pero sin embargo,
+
+(48:09) este nosotros venimos de un mundo, no
+
+(48:11) hace tantos tantos años, donde la había
+
+(48:15) recetas específicas. Para hacer tal
+
+(48:17) proceso hay que realizar tal cosa y
+
+(48:20) comunicarlo de tal manera.
+
+(48:22) Este hoy esto ha cambiado
+
+(48:24) absolutamente.
+
+(48:27) Por eso hoy hay una este movilidad,
+
+(48:31) está bien, muy fuerte
+
+(48:34) entre eh por ejemplo ven lo que acá está
+
+(48:36) planteando, alianzas entre
+
+(48:38) universidades, centros de investigación,
+
+(48:40) fondos de capital.
+
+(48:43) ¿Está? Que lo que están buscando siempre
+
+(48:45) es la particularidad.
+
+(48:47) ¿Eh? Eh, ¿por qué se caracteriza una
+
+(48:49) startup?
+
+(48:54) Por generar algo en serie o por ser
+
+(48:57) una propuesta disruptiva.
+
+(49:02) ¿Qué les parece?
+
+(49:06) Eh, una propuesta, digamos, pero también
+
+(49:08) pueden hacer disruptivas.
+
+(49:10) Es una propuesta en general disruptiva.
+
+(49:13) ¿Está está?
+
+(49:14) ¿Por qué? Por este concepto de
+
+(49:16) particularidad que estaríamos este
+
+(49:19) planteando.
+
+(49:21) ¿Hm?
+
+(49:22) Hablamos de estructuras más
+
+(49:24) horizontales, equipos multidisciplinares
+
+(49:27) necesariamente. Fíjense una una cosa
+
+(49:29) sencilla, lo que nosotros venimos
+
+(49:30) haciendo en el laboratorio habla de
+
+(49:32) cierta multidisciplinariedad
+
+(49:34) donde yo no solo necesito gente que
+
+(49:37) programe,
+
+(49:38) sino que gente que conozca de redes,
+
+(49:40) gente que conozca del del ámbito
+
+(49:42) electrónico mínimamente como para poder
+
+(49:44) asociar,
+
+(49:46) ¿eh? Y y y vincular todos.
+
+(49:50) Principios obviamente de de metodización
+
+(49:54) este ágiles, de generación de procesos
+
+(49:56) ágiles.
+
+(49:58) Bueno, y todo lo que tiene que ver con
+
+(50:00) la evolución de la tecnología. Esto se
+
+(50:03) se lo dejo, nuevas tecnologías, todo
+
+(50:05) esto vivir un poco lo que venimos
+
+(50:07) planteando.
+
+(50:08) Conclusiones.
+
+(50:10) Digitalización cambia el entorno, obliga
+
+(50:12) a revisar los modelos de negocio.
+
+(50:15) Estoy como necesidad.
+
+(50:18) ¿Hm?
+
+(50:19) El dato es una fuente de valor, es la
+
+(50:21) fuente de valor.
+
+(50:23) La experiencia ahora del cliente
+
+(50:25) respecto de
+
+(50:27) su negocio, ¿no? La personalización, que
+
+(50:30) es lo que veníamos hablando, la
+
+(50:30) fidelización y el acceso y la manera en
+
+(50:34) que pueden acceder a los datos
+
+(50:37) son los que los que ganan protagonismo.
+
+(50:38) Fíjense un poco que con el tema de las
+
+(50:40) cámaras,
+
+(50:41) ¿eh? Inicialmente las cámaras fueron
+
+(50:44) desarrolladas y fueron muy utilizadas a
+
+(50:46) nivel de lo que eran municipios, centros
+
+(50:50) de control, etcétera, etcétera,
+
+(50:52) y el desarrollo que había interno en las
+
+(50:54) cámaras que se utilizaban
+
+(50:56) a nivel de lo que sería retail o o o
+
+(51:00) grandes tiendas o etcétera, etcétera,
+
+(51:03) estaba muchísimo más limitado.
+
+(51:05) Hoy en día,
+
+(51:07) está bien, esta evolución es como que se
+
+(51:10) hace transversal y se está haciendo
+
+(51:12) absolutamente horizontal.
+
+(51:15) ¿Eh? Entonces ya el tipo de que le pones
+
+(51:17) una cámara y creo que hablábamos con
+
+(51:18) alguno de ustedes la otra vez,
+
+(51:19) en en no sé, en en un en un gran
+
+(51:22) supermercado y vos pones una cámara, ya
+
+(51:24) no es el objetivo inicial originario eh
+
+(51:28) que quiero ver si alguien se chorea
+
+(51:29) algo.
+
+(51:31) ¿De acuerdo? Hoy se buscan metadatos.
+
+(51:34) ¿Eh?
+
+(51:36) Metadatos, cuántas personas entraron, de
+
+(51:38) qué género es cada una de las personas
+
+(51:40) que entró, cuáles son los mapas de calor
+
+(51:42) que se pueden definir,
+
+(51:44) cuál es el lugar donde eh menos se para
+
+(51:46) eh eh
+
+(51:48) la gente,
+
+(51:49) eh etcétera, etcétera.
+
+(51:54) Eh, bueno, un poco la idea de la
+
+(51:57) tecnología utilizada para mejorar las
+
+(51:59) funciones, eh como puede ser el concepto
+
+(52:01) típico de la automatización,
+
+(52:05) pero también la tendencia, si bien acá
+
+(52:08) plantea como pocas, yo creo que hoy la
+
+(52:09) tendencia es bastante mayor, a generar
+
+(52:12) nuevos modelos de negocio
+
+(52:14) y esto obviamente afecta a estrategia,
+
+(52:15) organización, datos, etcétera, etcétera.
+
+(52:18) ¿Hasta acá? Esta cuestión de contexto.
+
+(52:20) ¿Hasta acá alguna pregunta?
+
+(52:25) No, no.
+
+(52:26) Queda claro esto que planteé, queda
+
+(52:27) interpretado.
+
+(52:30) Sí, claro, profe.
+
+(52:32) Bueno, entonces ahora vamos a ver, denme
+
+(52:35) un segundito.
+
+(52:38) Vamos a otra.
+
+(52:40) Está bien.
+
+(52:41) Presentación.
+
+(52:43) Concepto y tendencia
+
+(52:46) hm del eh
+
+(53:02) Los números siempre cambian, entonces
+
+(53:05) esto es como nos suspendemos en el
+
+(53:06) tiempo y decimos, 90% de los datos de la
+
+(53:08) historia se creó año,
+
+(53:11) ¿eh? Próxima década crecimiento del 40%
+
+(53:15) Reitero, esto permanentemente
+
+(53:16) evoluciona.
+
+(53:19) El impacto de la conectividad, lo que
+
+(53:21) venimos planteando, ¿hm?
+
+(53:23) Desarrollo enorme, muchísimo dinero
+
+(53:26) ponen las industrias de electrónica en
+
+(53:28) el desarrollo de
+
+(53:29) hay sensores como genéricos, ¿no?
+
+(53:32) Sensores y transductores.
+
+(53:35) Siendo cada vez más inteligentes los
+
+(53:37) sensores y los transductores, lo cual
+
+(53:39) lleva a que esos transductores
+
+(53:42) pasan a ser en sí mismos sistemas
+
+(53:44) embebidos. ¿Entienden lo que les digo?
+
+(53:50) Están dotados de procesamiento interno,
+
+(53:52) ya no es únicamente que tomo una medida,
+
+(53:55) vamos a poner el pin,
+
+(53:56) que tiene cierto grado de inteligencia
+
+(53:58) por el tipo, digamos, envía, viene,
+
+(54:00) recibe y copia el dato, pero el tipo
+
+(54:02) tiene que armar una trama, etcétera,
+
+(54:04) etcétera. Ya hay transductores, ¿eh?
+
+(54:07) Donde no no solo entrega esto, sino que
+
+(54:11) hace primero un análisis específico,
+
+(54:14) introducen también estadísticas y
+
+(54:15) probabilidad como para sacar el valor
+
+(54:17) típico correspondiente, o sea, ahí hay
+
+(54:19) cualquier cantidad
+
+(54:20) de eh impulso en todo lo que sean
+
+(54:23) transductores.
+
+(54:25) ¿Saben lo que es esto?
+
+(54:36) Exactamente. ¿Está bien? Que tiene que
+
+(54:39) ver con procesos de producción,
+
+(54:42) ¿eh? Es un término técnico.
+
+(54:44) ¿De acuerdo?
+
+(54:46) Eh, parecido al B2B
+
+(54:48) y que está asociado a procesos de
+
+(54:50) comercialización de negocios, el machine
+
+(54:53) to machine es la posibilidad de
+
+(54:55) interconectar
+
+(54:56) este dispositivos, equipos que tienen
+
+(54:59) que ver con los procesos de producción.
+
+(55:01) Y fíjense que aparece de vuelta
+
+(55:04) IoT.
+
+(55:05) Genera, uy, disculpen,
+
+(55:07) generan datos en tiempo real, concepto
+
+(55:10) de tiempo real.
+
+(55:11) ¿Hm?
+
+(55:14) Perfecto.
+
+(55:24) de ellos por el propio aprendizaje y se
+
+(55:27) aumenta fuertemente el tema del cómputo.
+
+(55:30) ¿Hm?
+
+(55:31) Fíjense que aparecen obviamente la
+
+(55:33) evolución enorme de los procesadores,
+
+(55:35) pero también las arquitecturas
+
+(55:38) y también los lenguajes. Ustedes capaz
+
+(55:40) que recuerden de arquitectura de
+
+(55:41) computadoras que cuando uno habla de
+
+(55:44) optimización del rendimiento de la
+
+(55:46) arquitectura, ¿en qué piensa?
+
+(55:48) Y bueno, piensa en aumentar la velocidad
+
+(55:51) de procesamiento,
+
+(55:53) ¿de acuerdo? Eso uno lo ve cuando ve las
+
+(55:55) frecuencias de los procesadores,
+
+(55:57) sabiendo que ahí hay un techo.
+
+(55:58) ¿Recuerdan esto?
+
+(56:00) Yo no puedo aumentar permanentemente la
+
+(56:03) frecuencia operativa que deviene en
+
+(56:05) velocidad del procesador.
+
+(56:07) ¿Por qué? Bueno, porque hay un un techo,
+
+(56:11) ¿está bien? Que muchas veces escala,
+
+(56:14) pero muchísimo más lento con nuevas
+
+(56:16) innovaciones, pero el techo está dado
+
+(56:18) porque a mayor velocidad, ¿qué pasa con
+
+(56:20) el procesador?
+
+(56:26) ¿Recuerdan esto?
+
+(56:27) Más se calienta.
+
+(56:28) Hm, esa más más consume.
+
+(56:32) Y como más consume, más se calienta.
+
+(56:36) ¿Está bien?
+
+(56:37) Y si se calienta, digamos, llega a un
+
+(56:39) extremo
+
+(56:40) que ese calentamiento deriva en qué?
+
+(56:44) ¿O deviene en qué? En una deriva
+
+(56:46) térmica, en una corrida térmica.
+
+(56:49) ¿De acuerdo? Lo cual obliga a la
+
+(56:51) arquitectura a disparar internamente al
+
+(56:54) sistema operativo
+
+(56:55) una interrupción por software,
+
+(56:58) ¿está bien? Que apaga la máquina.
+
+(57:02) ¿Listo?
+
+(57:03) Bueno.
+
+(57:04) Entonces, puedo optimizar el
+
+(57:06) rendimiento, pero ahí tengo una
+
+(57:07) problemática.
+
+(57:09) ¿Qué otro elemento optimiza el
+
+(57:10) rendimiento?
+
+(57:12) De todos los equipos de proceso. Y
+
+(57:14) bueno, ampliar la capacidad de memoria.
+
+(57:27) Por ejemplo, un caso típico de
+
+(57:28) ampliación de capacidad de memoria es el
+
+(57:30) concepto de memoria virtual.
+
+(57:32) ¿Eh? Anexar
+
+(57:34) memoria externa como si fuese memoria
+
+(57:36) interna.
+
+(57:37) Pero todo esto
+
+(57:40) también se lo asocia al tema de
+
+(57:42) segmentación, etcétera, etcétera. Todo
+
+(57:44) esto no podría evolucionar de la manera
+
+(57:47) que evoluciona si yo no tengo lenguajes
+
+(57:49) apropiados. O puesto al revés.
+
+(57:52) No puedo generar algoritmos que
+
+(57:53) aprovechen al mango la optimización del
+
+(57:56) rendimiento de la arquitectura si no
+
+(57:57) tengo lenguajes que históricamente hayan
+
+(58:00) pasado de lo lineal a lo que sería
+
+(58:02) orientado a objetos, orientado a
+
+(58:04) funciones, etcétera, etcétera. Porque el
+
+(58:07) objetivo por donde pasa, por parcializar
+
+(58:09) el programa. ¿Se acuerdan de esto?
+
+(58:16) Gente, alguno que me escuche, me siga o
+
+(58:18) no, no importa, no hay problema. Si no
+
+(58:19) tienen que acordarse.
+
+(58:22) Eh, parcializar, segmentar el programa
+
+(58:24) es parcializar el programa, digamos. O
+
+(58:26) sea, no sé si recuerdan algunas técnicas
+
+(58:28) como pipeline, etcétera, etcétera, que
+
+(58:30) lo que hay parten de la idea de que el
+
+(58:34) el programa pueda subdividirse y ahí
+
+(58:37) aparecía el concepto de tarea. Tarea
+
+(58:39) como un elemento que empieza y termina o
+
+(58:40) como el concepto de objeto
+
+(58:42) que empieza en un registro, termina en
+
+(58:43) un registro y pueden después vincularse
+
+(58:45) entre sí. Eso lleva a la idea del
+
+(58:47) multiprocesamiento.
+
+(58:49) Que es el concepto actual de hoy
+
+(58:51) hablamos N cantidad de núcleos como
+
+(58:53) elementos dinámicos, como
+
+(58:55) coprocesamiento, pero que permiten
+
+(58:58) resolver N hilos. ¿Se acuerdan el
+
+(59:00) concepto de hilo?
+
+(59:03) Sí, sí.
+
+(59:04) Bueno, y el hilo
+
+(59:05) ¿Cómo?
+
+(59:07) Que de operativos.
+
+(59:08) Claro. Y el hilo qué implica.
+
+(59:12) ¿Qué implica?
+
+(59:13) algo, un paralelismo
+
+(59:16) Bueno, para introducir el paralelismo,
+
+(59:17) todo lo que estoy hablando paralelismo,
+
+(59:20) yo principio
+
+(59:21) partir de la idea de subdividir el
+
+(59:24) programa en tareas.
+
+(59:27) Y cada una de esas tareas
+
+(59:30) termina siendo un hilo.
+
+(59:33) Ahora, si yo tengo un programa
+
+(59:37) diseñado de manera tal que
+
+(59:40) no pueda definir tareas independientes,
+
+(59:43) independientes que después terminan
+
+(59:44) siendo relacionadas, ¿no? Pero tareas
+
+(59:46) independientes, que pueda dar para
+
+(59:48) procesar
+
+(59:50) simultáneamente
+
+(59:52) y no puedo generar el paralelismo. Es
+
+(59:54) como que yo les diga, miren chicos,
+
+(59:56) vamos a hacer lo siguiente.
+
+(59:58) Eh, tengo que hacer una serie de eh
+
+(60:02) de correcciones.
+
+(60:04) ¿Está bien? Y necesito que me den una
+
+(60:05) mano.
+
+(60:06) Tengo que corregir a la comisión A y la
+
+(60:09) comisión B.
+
+(60:11) Bueno, una partida de la idea es, bueno,
+
+(60:12) ¿qué es dar una mano? Bueno, yo corrijo
+
+(60:14) la comisión A y ustedes corrigen la
+
+(60:15) comisión B.
+
+(60:17) ¿Muy bien? Pero yo les digo, pero mira
+
+(60:19) que no puedo empezar con la B hasta que
+
+(60:21) no termine la A.
+
+(60:23) Ahí hay una secuencialidad estricta.
+
+(60:26) ¿Podría utilizar el concepto paralelismo
+
+(60:28) ahí?
+
+(60:30) Y no, porque una depende de la otra.
+
+(60:33) Correcto. Entonces, la dependencia es
+
+(60:35) fundamental para utilizar paralelismo,
+
+(60:37) utilizar el rendimiento, etcétera,
+
+(60:38) etcétera,
+
+(60:40) con la naturaleza del programa y ahí
+
+(60:42) entran a jugar fuertemente
+
+(60:45) los lenguajes de programación. Por eso
+
+(60:47) acá plantea mejores procesadores y
+
+(60:49) lenguajes.
+
+(60:53) O sea, no hay nada, digamos que no no es
+
+(60:54) que el lenguaje va para un lado, no, el
+
+(60:56) lenguaje está íntimamente relacionado
+
+(60:59) con el aprovechamiento del rendimiento.
+
+(61:00) De hecho, los primeros lenguajes
+
+(61:02) uno cuando hacía este análisis lo hacía
+
+(61:04) respecto de los modos de
+
+(61:05) direccionamiento.
+
+(61:07) ¿Eh? Hoy estamos estamos como muy
+
+(61:08) alejados, está como muy abajo, pero lo
+
+(61:11) que me interesa es que vean es que
+
+(61:12) entiendan por qué acá dice mejores
+
+(61:13) procesadores y lenguajes.
+
+(61:15) Bueno,
+
+(61:16) eh obviamente optimizar el rendimiento
+
+(61:19) es incrementar la capacidad de cómputo,
+
+(61:21) ¿eh? También el tema del
+
+(61:24) justamente ¿por qué?
+
+(61:26) Pues uno dice, bueno, pero puedo
+
+(61:27) procesar también, no hace falta que esté
+
+(61:28) en en un
+
+(61:30) pero puedo trabajar, digamos, con
+
+(61:32) servidores más poderosos,
+
+(61:34) ¿está bien? Puedo trabajar con contextos
+
+(61:36) más garantizados y todo eso eleva
+
+(61:39) la capacidad de cómputo y todo lo que
+
+(61:41) sea las unidades de procesamiento
+
+(61:43) gráfico, que es lo que más está
+
+(61:44) creciendo fuertemente,
+
+(61:46) ¿hm? Que son eh muchas de las que se
+
+(61:48) utilizan para todo lo que sea eh
+
+(61:51) aprendizaje automático.
+
+(61:54) Bien, bueno,
+
+(61:56) cómo van evolucionando lo que serían
+
+(62:00) las las las situaciones, cantidad de
+
+(62:02) datos, eficiencia de los algoritmos, las
+
+(62:04) velocidades de este computación, todo
+
+(62:07) esto como estadístico, pero creo que es
+
+(62:09) intuitiva intuitivo, digamos, todo el
+
+(62:11) tema de la aceleración,
+
+(62:14) ¿hm?
+
+(62:15) En definitiva, ¿qué es el aprendizaje
+
+(62:17) automático? Bueno,
+
+(62:21) campo de estudio que dota a los
+
+(62:22) ordenadores de la capacidad de aprender
+
+(62:24) sin ser programados explícitamente, o
+
+(62:26) sea, aprenden en el propio algoritmo
+
+(62:28) tiene por naturaleza la capacidad de
+
+(62:30) poder aprender.
+
+(62:32) ¿De acuerdo?
+
+(62:35) Una definición típica, digamos, sería un
+
+(62:38) programa aprende de la experiencia
+
+(62:40) respecto de una tarea
+
+(62:43) y una medida de desempeño
+
+(62:46) si su desempeño medido,
+
+(62:50) ¿está bien? Medido en tiempo, digamos,
+
+(62:54) mejora con la experiencia. En
+
+(62:56) definitiva, se la estoy resumiendo.
+
+(63:00) Yo lo que necesito es que el tipo
+
+(63:03) adquiera o o a partir de su propia
+
+(63:05) experiencia genere nueva cantidad de
+
+(63:08) datos
+
+(63:09) y que esto de alguna manera optimice
+
+(63:12) la capacidad de procesamiento, por eso
+
+(63:15) entra a jugar el tema del
+
+(63:17) ¿Se entiende lo que digo?
+
+(63:22) Gente.
+
+(63:23) Sí, era lo de la experiencia que había
+
+(63:25) consultado antes justo, ¿no? De hacer
+
+(63:27) los datos o haciendo más datos.
+
+(63:29) Exactamente. ¿Eh? Por eso yo planteaba
+
+(63:31) antes como la idea de una pirámide, de
+
+(63:33) la construcción de una eh pirámide.
+
+(63:37) Pero en la práctica métodos que detectan
+
+(63:39) patrones en los datos de forma
+
+(63:41) automática.
+
+(63:43) O sea, si yo te digo
+
+(63:46) quiero de un dato sacar un nuevo dato,
+
+(63:48) es que tiene que haber algún concepto de
+
+(63:50) algún patrón para eh eh en qué me baso
+
+(63:53) para determinar que esto efectivamente
+
+(63:57) sea un nuevo dato. Entonces,
+
+(64:00) cuando hablamos de aprendizaje
+
+(64:01) automático son métodos que, reitero,
+
+(64:03) detectan patrones en los en los datos de
+
+(64:07) forma automática
+
+(64:08) y esos patrones los usan para predecir o
+
+(64:11) decidir en entornos de incertidumbre.
+
+(64:16) ¿Está? Son estas nuevas hipótesis que yo
+
+(64:18) planteaba anteriormente. Y acá tienen un
+
+(64:21) esquemita,
+
+(64:23) ¿está bien? Bueno, si vieron
+
+(64:24) inteligencia algo de inteligencia
+
+(64:25) artificial y quizás también en algo de
+
+(64:26) ciencia de datos, ¿eh? Lo que serían los
+
+(64:29) los diferentes tipos, grandes tipos
+
+(64:32) eh el aprendizaje, el aprendizaje
+
+(64:33) profundo,
+
+(64:34) el el machine learning,
+
+(64:37) ¿está bien? Y a posteriori lo que sería
+
+(64:39) la inteligencia artificial, que ahí se
+
+(64:41) divide entre la generativa y lo que es
+
+(64:43) la inferencial, ¿hm?
+
+(64:47) Componentes del aprendizaje. Experiencia
+
+(64:50) entendida como fuente de información.
+
+(64:52) Pueden ser estas fuentes estructuradas,
+
+(64:56) bases de datos relacionales, archivos,
+
+(64:59) ¿eh?
+
+(65:00) Y no estructurados.
+
+(65:02) Transacciones, o sea, todo lo que sea
+
+(65:03) tráfico transaccional, por ejemplo. ¿Qué
+
+(65:05) podría ser tráfico transaccional?
+
+(65:08) Denme un ejemplo de tráfico
+
+(65:09) transaccional.
+
+(65:14) El de un sistema de facturación, por
+
+(65:16) ejemplo.
+
+(65:17) En línea.
+
+(65:18) Sí.
+
+(65:20) ¿Está? Eh
+
+(65:22) operaciones con cajero automático, por
+
+(65:24) ejemplo.
+
+(65:29) Operaciones con tarjeta.
+
+(65:32) ¿Hasta ahí voy bien?
+
+(65:36) Control de acceso.
+
+(65:42) Che, contesten pues no.
+
+(65:44) Control de acceso, ¿qué les parece?
+
+(65:47) ¿Es tráfico transaccional?
+
+(65:50) Sí.
+
+(65:52) ¿Es tráfico transaccional?
+
+(65:57) Supongo que puede serlo, no sé, no no me
+
+(65:59) queda claro.
+
+(66:01) Es tráfico transaccional. ¿Cómo
+
+(66:02) definirían el tráfico transaccional?
+
+(66:08) Entiendo que
+
+(66:08) Es el tráfico
+
+(66:09) Datos no no procesados, digamos, que
+
+(66:11) vienen de algún campo.
+
+(66:13) Y que dependen de la transacción, de ahí
+
+(66:16) viene el el el tema del intercambio
+
+(66:18) entre dispositivos.
+
+(66:22) Hoy la mayoría de las aplicaciones que
+
+(66:25) se levantan a nivel de
+
+(66:27) implican tráfico transaccional.
+
+(66:31) ¿Qué es una de las gran es una gran
+
+(66:33) diferencia cuando hablamos respecto de
+
+(66:35) lo que era el el histórico?
+
+(66:38) Hoy con el tema de la profusión de eh
+
+(66:41) las redes, de todo el tema de los
+
+(66:43) accesos, etcétera, se involucra
+
+(66:45) muchísimo todo el tema de fuentes de
+
+(66:48) datos este del tipo transaccionales.
+
+(66:51) A ese tipo de datos, ¿está bien? Se la
+
+(66:54) conoce como no estructurados. Fíjense en
+
+(66:56) la voz, la voz, ¿es tráfico
+
+(66:58) transaccional?
+
+(67:02) Por ejemplo, ahora, ¿estamos haciendo
+
+(67:03) tráfico transaccional?
+
+(67:07) Entiendo que sí. Tanto la voz como el
+
+(67:09) video de
+
+(67:10) La voz, el video, pasar imágenes,
+
+(67:13) etcétera, etcétera, un CRM.
+
+(67:16) ¿Está bien? Un call center.
+
+(67:18) ¿Es transaccional?
+
+(67:20) ¿El 911 es transaccional?
+
+(67:25) Sí, también.
+
+(67:27) Tiene toda una pata transaccional.
+
+(67:28) Obviamente, el 911 es un sistema que lo
+
+(67:31) excede y después, digamos, pero la
+
+(67:33) fuente de datos originaria es
+
+(67:35) transaccional.
+
+(67:36) Después pasa a transformarlo en
+
+(67:38) estructurado, lo estructura en bases de
+
+(67:39) datos, lo estructura en archivos, ahí ya
+
+(67:42) aparece un proceso IT y ahí también
+
+(67:44) podemos ver el modelo IoT.
+
+(67:46) Entonces también podríamos plantear
+
+(67:47) esto, miren, desde el modelo. Las tres
+
+(67:50) capas iniciales,
+
+(67:52) ¿eh? El el de desde el procesamiento
+
+(67:55) digamos para abajo
+
+(67:57) es un tráfico típicamente transaccional.
+
+(68:00) ¿Coinciden con lo que digo?
+
+(68:06) Por eso
+
+(68:08) ¿se entiende lo que digo, chicos?
+
+(68:11) O sea,
+
+(68:12) sería la parte de sensores, de campo,
+
+(68:14) todo eso, ¿no? Que que vas registrando.
+
+(68:17) Todo lo que sería IoT.
+
+(68:19) Okay.
+
+(68:20) Por ejemplo, la
+
+(68:21) ¿Cómo?
+
+(68:22) Hasta la tercer capa sería
+
+(68:25) que que que procesás esa esa
+
+(68:27) información.
+
+(68:27) El el IoT
+
+(68:29) vos lo que hacés es levantar,
+
+(68:31) ¿está bien? Un tráfico tiene
+
+(68:33) características de transaccional, pues
+
+(68:35) el el tráfico transaccional también
+
+(68:36) tiene otra característica, enseguida
+
+(68:38) anótenlo por ahí. Es típicamente
+
+(68:40) asimétrico.
+
+(68:45) ¿Hm?
+
+(68:46) Eh,
+
+(68:48) es típicamente asimétrico.
+
+(68:50) ¿De acuerdo?
+
+(68:52) Desde el punto de vista eh, recuerdan lo
+
+(68:54) que era asimetría, ¿no?
+
+(68:59) ¿Recuerdan que
+
+(68:59) sí.
+
+(69:00) Bueno, perfecto. Es típicamente
+
+(69:02) asimétrico en un sentido ascendente.
+
+(69:04) Si bien yo puedo generar acciones de
+
+(69:07) actuación sobre el campo, no no digo que
+
+(69:09) no, pero ya
+
+(69:10) la predominancia
+
+(69:12) es este la simetría ascendente.
+
+(69:17) ¿De acuerdo?
+
+(69:19) Bien, disculpen [carraspeo] un
+
+(69:21) un segundito.
+
+(69:23) Entonces, fuentes de datos, ¿eh? Todo lo
+
+(69:24) que tiene que ver con la experiencia.
+
+(69:27) Todo lo que tiene que ver con la tarea.
+
+(69:28) Acá aparecen esto era la ecuación esa
+
+(69:31) literal que aparecía antes, experiencia,
+
+(69:33) tarea, desempeño y bueno, y
+
+(69:37) E, T y P
+
+(69:39) y bueno, bueno, el tema de soporte.
+
+(69:41) Tarea, técnicas y algoritmos.
+
+(69:44) Está ahí en diferentes técnicas, algunos
+
+(69:46) de estas calculo que conocerán,
+
+(69:49) ¿eh?
+
+(69:51) El parsing,
+
+(69:53) ¿eh? Para todo lo que sea datos no
+
+(69:54) estructurados
+
+(69:56) y eh modelos que pueden ser a su vez
+
+(69:58) supervisados o no supervisados.
+
+(70:01) El desempeño y cuando hablamos de eh
+
+(70:03) componentes del aprendizaje, el
+
+(70:05) desempeño tiene que ver con la capacidad
+
+(70:07) del autoaprendizaje,
+
+(70:09) ¿eh? Que tiene que ver con el
+
+(70:11) reentrenamiento automático, con la nueva
+
+(70:13) este información
+
+(70:15) y esto lleva a una nueva combinación de
+
+(70:18) datos y recalibración,
+
+(70:21) lo cual deviene en nuevos modelos.
+
+(70:26) ¿Todos bien?
+
+(70:29) Y a nivel de lo que sería soporte o
+
+(70:31) recursos,
+
+(70:33) está bien, todo lo que tenga que ver con
+
+(70:34) la visualización
+
+(70:36) y los diferentes
+
+(70:38) eh lenguajes típicamente asociados a
+
+(70:42) este a estos sistemas que esto también
+
+(70:44) varía
+
+(70:45) eh permanentemente. Acá aparece, por
+
+(70:47) ejemplo, un modelo de base de datos SQL,
+
+(70:49) bueno, como un genérico, por decirlo de
+
+(70:51) alguna manera, o Python, ponle.
+
+(70:55) También desde esa perspectiva,
+
+(70:57) ¿hm?
+
+(70:59) Obviamente,
+
+(71:01) a ver, disculpadme un cachito.
+
+(71:02) Disculpen, ¿eh?
+
+(71:04) Entonces, respecto del enfoque clásico,
+
+(71:06) más datos y más fuentes,
+
+(71:08) ¿eh?
+
+(71:10) Enfoque clásico se refiere a la
+
+(71:11) generación de procesos, ¿eh?
+
+(71:13) Decisiones cada vez con volúmenes más
+
+(71:15) grandes
+
+(71:16) este de datos, lo cual teóricamente me
+
+(71:19) lleva esa idea
+
+(71:20) esa idea de tendencia pornográfica del
+
+(71:22) concepto que les planteaba
+
+(71:24) anteriormente.
+
+(71:25) Detecta patrones no evidentes, no
+
+(71:27) evidentes en un primer momento, es lo
+
+(71:29) que yo le decía en el ejemplo del auto,
+
+(71:32) que yo suponía, la hipótesis era que
+
+(71:35) determinado tipo de coche provocaba la
+
+(71:37) muerte de ocupantes.
+
+(71:40) ¿Está bien? Eh, entonces ahí había un
+
+(71:42) patrón no evidente,
+
+(71:44) ¿eh? Que era el con un dato no evidente
+
+(71:46) que era el concepto de que la persona no
+
+(71:48) tenía el cinturón de seguridad. Entonces
+
+(71:50) al al poder crecer desde esa
+
+(71:52) experiencia, bueno, se empiezan a
+
+(71:54) evidenciar,
+
+(71:56) ¿eh? Eh, algo que yo hipotéticamente a
+
+(71:59) priori no lo podía tener. Por eso acá te
+
+(72:01) plantea, detecta relaciones sofisticadas
+
+(72:03) sin hipótesis formuladas
+
+(72:05) este a priori
+
+(72:08) y
+
+(72:10) se incrementa el poder predictivo
+
+(72:15) y bajan acá los tiempos y los costos.
+
+(72:17) Esto es absolutamente relativo.
+
+(72:19) La tendencia es que sí, efectivamente,
+
+(72:22) eh
+
+(72:24) los costos son este menores.
+
+(72:27) Entonces, más y más variadas fuentes de
+
+(72:28) información, patrones ocultos, poder
+
+(72:30) predictivo, mayor necesidad de
+
+(72:31) almacenamiento y procesamiento, por ende
+
+(72:34) de esto que estamos hablando del
+
+(72:35) crecimiento
+
+(72:36) de lo que serían este los datos.
+
+(72:39) Bien.
+
+(72:40) Profe, disculpe, ¿qué a qué se refería
+
+(72:42) con el enfoque clásico entonces? Ahí
+
+(72:45) El enfoque clásico estaríamos hablando
+
+(72:47) de un enfoque que no utilice machine
+
+(72:49) learning, que sean procesos
+
+(72:51) convencionales este de IT.
+
+(72:54) Bien, gracias.
+
+(72:55) ¿Está?
+
+(73:00) Se habla de dos grandes paradigmas de
+
+(73:02) aprendizaje, el aprendizaje supervisado
+
+(73:04) y el no supervisado.
+
+(73:07) En el supervisado los datos incluyen la
+
+(73:09) variable que se quiere predecir.
+
+(73:13) Aprende una aprende una función de las
+
+(73:15) variables explicativas X hacia Y.
+
+(73:19) ¿Está bien? O sea, define
+
+(73:22) en función de X el el valor al cual se
+
+(73:24) va.
+
+(73:27) Se permite lo que sería la eh regresión
+
+(73:32) si es continuo el valor de I,
+
+(73:35) y hace clasificación si es discreta,
+
+(73:38) y en un score, por ejemplo,
+
+(73:41) se puede definir el concepto de default
+
+(73:44) o no default en función de la resolución
+
+(73:47) a la cual se va a llegar.
+
+(73:50) Si el aprendizaje no es supervisado, no
+
+(73:52) hay una variable objetivo.
+
+(73:55) ¿Está bien? Solo hay datos X.
+
+(73:59) Busca patrones por sí mismo o
+
+(74:02) relaciones,
+
+(74:04) ¿está bien? Y a partir de ahí
+
+(74:06) este genera nuevas informaciones, en
+
+(74:10) este caso que serían nuevos I.
+
+(74:12) En el primer caso, en el aprendizaje
+
+(74:14) supervisado, es el caso que yo les
+
+(74:16) planteaba
+
+(74:18) de eh agentes inferenciales. O sea,
+
+(74:21) donde ya hay un I, ya hay como si sería
+
+(74:24) una respuesta predeterminada
+
+(74:27) y lo que se hace es tratar de refinar y
+
+(74:30) encontrar o analizar los datos para ver
+
+(74:32) si efectivamente se cumple
+
+(74:34) esa respuesta.
+
+(74:35) ¿Me van siguiendo?
+
+(74:38) Son los casos, por ejemplo, vuelvo a la
+
+(74:40) misma idea, a la idea de las cámaras,
+
+(74:43) ¿eh? Donde ustedes levantan todos
+
+(74:45) patrones, pero ya hay una finalidad.
+
+(74:48) Digamos,
+
+(74:49) o sea, yo tengo cargado
+
+(74:51) este una licencia de un agente inter eh
+
+(74:56) de un agente de inteligencia inferencial
+
+(74:58) en la cámara
+
+(75:00) que plantea la cantidad de personas que
+
+(75:02) entran y salen por una línea imaginaria
+
+(75:05) o una línea virtual que yo estoy
+
+(75:07) trazando,
+
+(75:08) los datos son quienes entran y quienes
+
+(75:10) salen, pero ya se sabe, digamos, qué es
+
+(75:13) lo que tiene que indicarme. Tiene que
+
+(75:14) indicarme justamente esa relación entre
+
+(75:17) ellos. ¿Entienden lo que les digo?
+
+(75:20) No hay un descubrimiento de una nueva
+
+(75:22) relación que se va a dar.
+
+(75:25) ¿Me explico?
+
+(75:27) Sí, sí.
+
+(75:28) ¿Hm? En el caso ese sería el
+
+(75:31) supervisado,
+
+(75:32) ¿eh? Lo inferencial. En el otro caso es
+
+(75:35) un aprendizaje no supervisado y es un
+
+(75:37) aprendizaje del tipo generativo.
+
+(75:50) ¿Se alcanza a ver?
+
+(75:54) Sí, sí.
+
+(75:56) Bueno.
+
+(75:56) Profe, igual yo ahí tengo una duda. En
+
+(75:58) el aprendizaje no supervisado, ¿vos le
+
+(76:00) tenés que poner algún parámetro como
+
+(76:01) para que
+
+(76:03) eh identifique eh los nuevos patrones,
+
+(76:05) ¿no?
+
+(76:07) Claro, obviamente. Vos ahí lo que
+
+(76:09) planteás, o sea, parametrizar lo que
+
+(76:11) serían los datos de entrada.
+
+(76:14) ¿A eso te referís?
+
+(76:16) Eh, sí, sí, sí. O sea, yo conocía el
+
+(76:17) aprendizaje supervisado y era como
+
+(76:20) bueno, aprendizaje supervisado es igual
+
+(76:22) a
+
+(76:22) pero bueno.
+
+(76:24) No. Eh eh bueno, ahora ahora vas a ver.
+
+(76:26) Sí. En realidad estos son los dos
+
+(76:28) paradigmas de aprendizaje que hay. La
+
+(76:30) tendencia del
+
+(76:32) es aprendizaje supervisado.
+
+(76:34) Ah, okay, okay.
+
+(76:35) Profe.
+
+(76:36) es la predominancia. ¿Está bien?
+
+(76:39) Hay modelos que utilizan aprendizaje no
+
+(76:41) supervisado.
+
+(76:42) Típicamente el no supervisado es de la
+
+(76:45) IA generativa.
+
+(76:48) ¿Me seguís? Que son sistemas que vos los
+
+(76:50) deja procesar, procesar y que te van
+
+(76:51) elaborando
+
+(76:53) eh descubriendo como nuevas relaciones y
+
+(76:56) por ende nuevas respuestas.
+
+(76:58) Claro. Profe.
+
+(77:00) Sí.
+
+(77:00) ¿Hay otro ejemplo? Puede ser que sea
+
+(77:02) como un algoritmo para detectar
+
+(77:04) anomalías. O sea, vos no tenés datos
+
+(77:06) previamente como etiquetados o
+
+(77:08) clasificados.
+
+(77:10) Entonces eh como para detectar anomalías
+
+(77:12) podría servir.
+
+(77:14) Sí, sí. El eh te referís al no
+
+(77:15) supervisado.
+
+(77:16) Claro, sí, sí, sí, sí.
+
+(77:17) Claro, el no supervisado, o sea, a ver
+
+(77:19) si lo pueden ver de esta manera, es
+
+(77:21) especulativo.
+
+(77:23) Es inferencial.
+
+(77:26) ¿A qué me refiero? Tengo esto, esto y
+
+(77:28) esto, ¿qué podría suceder?
+
+(77:31) Infiero en función de esto que podría
+
+(77:32) pasar esto.
+
+(77:36) El supervisado ya se sabe lo que va a
+
+(77:38) pasar, no el resultado, pero ya se sabe
+
+(77:41) lo que va a pasar.
+
+(77:43) Por eso te ponía el ejemplo de las
+
+(77:44) cámaras.
+
+(77:45) Si vos le cargás una licencia,
+
+(77:48) ponele,
+
+(77:49) ponele,
+
+(77:50) de eh
+
+(77:52) eh
+
+(77:54) que te defina un mapa de calor eh como
+
+(77:57) de permanencia de personas frente a una
+
+(77:59) góndola, ponele,
+
+(78:01) la respuesta va a ser ese mapa de calor.
+
+(78:03) Vos ya sabés lo que te lo lo que te va a
+
+(78:05) dar. Lo que la gente hace como motor
+
+(78:09) es tomar todos los datos y generar el
+
+(78:12) algoritmo adecuado para resolver el
+
+(78:15) valor correspondiente a ese mapa de
+
+(78:17) calor.
+
+(78:18) No sé si soy claro.
+
+(78:24) Sí, sí, sí.
+
+(78:26) ¿Hm?
+
+(78:28) Esa esa sería la diferenciación. ¿Alguna
+
+(78:30) otra apreciación de alguien que pueda
+
+(78:34) aportar algo más respecto de esto,
+
+(78:37) chicos? ¿Voy bien hasta acá?
+
+(78:39) Todo bien, profe.
+
+(78:41) ¿Sí?
+
+(78:44) Bueno.
+
+(78:46) Así como
+
+(78:47) teníamos los modelos de aprendizaje hay
+
+(78:49) técnicas,
+
+(78:50) ¿está bien?
+
+(78:52) supervisares es supervisadas
+
+(78:54) individuales
+
+(78:55) y qué son. Por un lado las redes
+
+(78:57) neuronales y aquello que se denomina
+
+(78:59) deep learning,
+
+(79:01) ¿eh?
+
+(79:03) Que bueno, algo quizás si estuvieron ya
+
+(79:04) viendo inteligencia, neuronas conectadas
+
+(79:06) en capas que separan regiones de forma
+
+(79:08) no lineal.
+
+(79:11) El deep learning que es el aprendizaje,
+
+(79:14) ¿está bien?
+
+(79:15) Eh
+
+(79:17) más básico, digamos, que hay aprendizaje
+
+(79:19) profundo, de hecho, añade de múltiples
+
+(79:22) capas y millones de parámetros, pero
+
+(79:25) opera en sí mismo como si fuese una capa
+
+(79:26) una caja negra, lo cual no implicaría la
+
+(79:28) el tema de parametrización directa.
+
+(79:32) Los clasificadores bayesianos,
+
+(79:35) bueno, usar el teorema de Bayes, la
+
+(79:37) información las variables
+
+(79:41) explicativas para clasificar. A ver cómo
+
+(79:43) le puedo este eh poner esto.
+
+(79:46) En función de ese teorema
+
+(79:50) y de lo que ustedes plantean respecto de
+
+(79:53) las características cualitativas de las
+
+(79:55) variables,
+
+(79:57) ¿está bien? Se define una clasificación.
+
+(80:00) ¿Saben dónde se utiliza esto también?
+
+(80:01) ¿Vieron los modelos de negocios que
+
+(80:03) utilizan los ejecutivos de cuentas
+
+(80:05) que laburan con bases de datos?
+
+(80:08) Por ejemplo, un ejecutivo de cuenta de
+
+(80:10) ponerle eh no sé, Telecom.
+
+(80:14) Muy bien. El tipo necesita hacer alguna
+
+(80:17) consulta respecto
+
+(80:19) de eh un producto
+
+(80:21) o de cómo encarar la venta de un
+
+(80:23) producto.
+
+(80:24) Y tiene toda una clasificación, digamos,
+
+(80:27) en en lo que sería una base de datos.
+
+(80:31) Entonces, él lo que hace
+
+(80:33) específicamente a esto se le llamaba
+
+(80:34) base de datos cualitativa,
+
+(80:36) ¿está bien? Introduce información de
+
+(80:39) esas variables,
+
+(80:41) ¿está bien? Que él maneja en el campo,
+
+(80:43) que puede ser tipo de cliente, etcétera,
+
+(80:45) etcétera,
+
+(80:46) para poder hacer una clasificación
+
+(80:48) interna y que le dé un resultado
+
+(80:49) particular.
+
+(80:51) ¿Se entiende el ejemplo?
+
+(80:56) Sí, sí.
+
+(80:58) ¿Sí? ¿Seguro? ¿El resto?
+
+(81:05) ¿Ninguna pregunta?
+
+(81:07) Sí, profe.
+
+(81:08) Bueno.
+
+(81:09) Máquina eh máquinas de vector soporte.
+
+(81:13) Esto ya más a nivel de procesamiento
+
+(81:14) general. Lleva los datos a un espacio de
+
+(81:16) mayor dimensión mediante una función
+
+(81:18) kernel. ¿Qué era kernel?
+
+(81:24) ¿Recuerdan la idea de kernel?
+
+(81:30) ¿El núcleo?
+
+(81:31) Es un núcleo. Correcto. Una función
+
+(81:33) kernel es generar un núcleo,
+
+(81:37) ¿está bien?
+
+(81:38) Y a partir de ahí a una separación, una
+
+(81:41) clasificación de las diferentes clases
+
+(81:43) of datos.
+
+(81:45) árboles de clasificación y regresiones,
+
+(81:48) son los más sencillos.
+
+(81:50) ¿Está bien? Tienen capacidad de
+
+(81:52) poder predictivo, ¿eh?
+
+(81:55) Y requieren de bastante
+
+(81:57) sobreentrenamiento, son técnicas
+
+(81:59) básicamente.
+
+(82:03) Lo que se conoce como ensamble,
+
+(82:05) ensamblamiento, agregan modelos
+
+(82:07) individuales para lograr un modelo más
+
+(82:09) predictivo o más estable
+
+(82:13) y aparecen acá dos grandes este métodos,
+
+(82:17) que es el
+
+(82:20) combina resultados de modelos
+
+(82:21) independientes, ¿eh? Una especie de
+
+(82:25) de función de cruce de modelos
+
+(82:28) y el
+
+(82:30) que tiene la capacidad de operar como si
+
+(82:32) fuese un elemento de corrección
+
+(82:37) sobre el nuevo modelo este generado, una
+
+(82:41) especie de corrección del error. Acá el
+
+(82:43) operaría algo así como si uno piensa en
+
+(82:45) códigos y se habla de código de
+
+(82:46) detección de error, códigos de
+
+(82:48) corrección del error, bueno, esto sería
+
+(82:50) un poco la idea,
+
+(82:51) está bien, del este
+
+(82:54) efecto.
+
+(82:56) El dentro de estos métodos, digamos,
+
+(82:59) están como elementos de parametrización
+
+(83:01) el clustering.
+
+(83:03) Fíjense, identifica grupos de
+
+(83:05) observaciones similares
+
+(83:07) y en realidad lo que hace es un ajuste
+
+(83:09) de la modelización para tratar de llevar
+
+(83:11) a algún tipo de convergencia,
+
+(83:14) ¿está bien? Entre los diferentes datos.
+
+(83:16) El concepto de convergencia sería el
+
+(83:18) concepto de igualación,
+
+(83:20) ¿eh? Yo en un proceso de crecimiento
+
+(83:22) para generar un nuevo dato
+
+(83:25) parto de ciertos metadatos distintos, lo
+
+(83:27) que se trata de ver es qué grado de
+
+(83:29) convergencia hay entre ellos para
+
+(83:30) generar ese nuevo dato.
+
+(83:35) Eh, y el concepto de reducción de la
+
+(83:37) dimensionalidad.
+
+(83:40) Variables convierte variables
+
+(83:42) correlacionadas en pocos componentes, no
+
+(83:45) correlacionados.
+
+(83:47) ¿Está bien? Entonces, acá lo que hace es
+
+(83:49) ser una especie de mecanismo de
+
+(83:50) abstracción,
+
+(83:52) por eso plantea ahí de que pierden
+
+(83:53) cierto grado de
+
+(83:56) de interpretación.
+
+(84:00) Bien.
+
+(84:02) Proceso que tiene que ver con la idea de
+
+(84:04) validar lo que sería el dato, ¿no?
+
+(84:08) Se hace entender los datos que
+
+(84:10) implicaría el el análisis descriptivo
+
+(84:12) inicial, analizar la calidad de la
+
+(84:14) información,
+
+(84:16) se preparan los datos,
+
+(84:19) ¿eh? Se quedan variables con el objeto
+
+(84:21) de reducir el número al máximo que
+
+(84:24) podamos tener de esto, se analizan los
+
+(84:26) registros erróneos que pueden ser, se
+
+(84:29) regulariza,
+
+(84:31) ¿hm? Se normalizan o escalan las
+
+(84:32) variables
+
+(84:35) y se validan, ¿eh? Por ejemplo, el tema
+
+(84:37) del
+
+(84:38) que antes estábamos este planteando y se
+
+(84:41) analizan si hay algún tipo de sesgo o
+
+(84:43) algún tipo de relación espuria. ¿Qué
+
+(84:44) entienden por sesgo?
+
+(84:51) Como una tendencia
+
+(84:53) a a responder
+
+(84:55) para un lado, digamos, con cierto grado
+
+(84:57) de error.
+
+(84:58) Claro, cuando uno dice un sesgo, plantea
+
+(85:00) como una eh ¿cómo te podría plantear? se
+
+(85:04) me fue de la de la una cierta
+
+(85:06) intencionalidad.
+
+(85:09) ¿Está? ¿Vieron cuando uno dice tengo un
+
+(85:11) sesgo
+
+(85:13) o o este artículo
+
+(85:15) eh peca por tener un sesgo de tal
+
+(85:18) característica? Es como que miro desde
+
+(85:20) una perspectiva puntual.
+
+(85:23) En los datos se utiliza mucho este tema
+
+(85:24) del sesgo.
+
+(85:26) ¿Está bien? Porque se puede acarrear y
+
+(85:28) te puede llevar a conclusiones que que
+
+(85:30) no son
+
+(85:31) las más adecuadas.
+
+(85:33) El eh digamos,
+
+(85:35) ¿qué sería lo opuesto al sesgo al sesgo?
+
+(85:38) Lograr la objetividad
+
+(85:41) máxima posible.
+
+(85:44) ¿Eh? Por eso yo te decía que el sesgo
+
+(85:45) que ver mucho con el concepto este de
+
+(85:49) dotar de cierta intencionalidad
+
+(85:51) consciente o inconsciente.
+
+(85:53) Eh, entonces en estos modelos que
+
+(85:55) tienden a crecer en sí mismos,
+
+(85:57) el concepto de vigilar si se dan sesgos
+
+(86:01) o algún tipo de relación espuria que no
+
+(86:03) necesariamente signifique que sea
+
+(86:05) errónea
+
+(86:06) por el tema del dato, sino por cómo se
+
+(86:08) está interpretando el dato. El sesgo
+
+(86:09) tiene que ver con la interpretación del
+
+(86:11) dato y no con la colección del dato.
+
+(86:15) Bueno, esta toda una conceptualización
+
+(86:17) este dinámica y acá plantea algo piola
+
+(86:21) de ver y que es lo siguiente.
+
+(86:23) Ante esta profusión
+
+(86:26) y nivel de escabilidad traza tener
+
+(86:29) elementos de trazabilidad de esto,
+
+(86:32) ¿está bien? Es bastante complejo y se da
+
+(86:34) fundamentalmente
+
+(86:36) en los modelos que son,
+
+(86:38) ¿está bien? No supervisados. ¿Por qué?
+
+(86:41) Porque tienen crecimiento independiente.
+
+(86:44) ¿Se entiende?
+
+(86:50) Sí, sí.
+
+(86:50) Bueno, aplicaciones esto por industria,
+
+(86:53) mercados en general saben que esto se
+
+(86:55) clasifica por mercados verticales,
+
+(86:57) aunque esa idea de mercado vertical eh
+
+(87:00) si bien persiste, pero la realidad es
+
+(87:03) que con todo esto que venimos planteando
+
+(87:05) de ampliar lo que sería la base, los
+
+(87:07) tipos de datos, aplicaciones dedicadas,
+
+(87:10) etcétera, etcétera, es como que medio
+
+(87:12) este tambalea y se sigue manteniendo
+
+(87:15) mercados verticales desde los grandes
+
+(87:18) este las grandes aplicaciones, salud,
+
+(87:22) gobierno, educación, etcétera.
+
+(87:27) Bien, acá también algunas cuestiones.
+
+(87:30) Eh, tendencias acá pone algunos
+
+(87:33) componentes que tienen que ver con las
+
+(87:35) fuentes de información, la tendencia a
+
+(87:38) lograr una visión 360 grados del
+
+(87:40) cliente.
+
+(87:42) ¿Y qué sería una visión de 360 grados?
+
+(87:46) Lo nombré yo una visión holística.
+
+(87:51) ¿Está?
+
+(87:53) Y también operando con datos en tiempo
+
+(87:56) real,
+
+(87:57) en real time, eso es este fundamental.
+
+(88:01) Obviamente el reto que esto se mantiene
+
+(88:05) permanente es invertir en datos fuente,
+
+(88:08) o sea, en dispositivos,
+
+(88:10) fuente entendida como dispositivo
+
+(88:12) generadora de datos,
+
+(88:14) ¿eh? Garantizar la calidad del dato,
+
+(88:18) ya lo veníamos charlando con el tema
+
+(88:20) esto de por qué necesito tener salidas
+
+(88:23) garantizadas.
+
+(88:25) ¿Está bien? Y bueno, y todo el
+
+(88:26) cumplimiento que tiene que ver con la
+
+(88:28) gestión, con la ciberseguridad de todos
+
+(88:31) esos datos.
+
+(88:32) En lo relacionado a las técnicas y los
+
+(88:34) algoritmos,
+
+(88:36) ¿está bien? Fundamental el poder
+
+(88:37) predictivo más que el interpretativo.
+
+(88:41) ¿Por qué? Porque el poder predictivo es
+
+(88:43) el que permite anticiparme a determinada
+
+(88:47) situación y lo que uno busca,
+
+(88:50) históricamente el hombre busca, es
+
+(88:53) sostener esa tranquilidad de cubrirme
+
+(88:56) ante cualquier eventualidad que pueda
+
+(88:58) suceder. Entonces, ¿qué es lo que uno
+
+(89:01) quisiera saber? ¿Qué es lo que va a
+
+(89:02) pasar?
+
+(89:04) Aparece ahí el concepto predictivo. ¿Se
+
+(89:07) entiende lo que digo?
+
+(89:12) Gente.
+
+(89:15) Sí, sí, se entiende.
+
+(89:17) ¿Mmm? Bueno, ¿cuál sería acá el reto?
+
+(89:21) El riesgo introducido por el modelo, el
+
+(89:24) o obviedades, elegir bien el algoritmo,
+
+(89:27) está bien, y evitar todo el tema de los
+
+(89:30) tomemos así directamente sesgos
+
+(89:31) discriminatorios.
+
+(89:34) El autoaprendizaje.
+
+(89:36) Bueno, la tendencia es algoritmos que se
+
+(89:38) ajustan solo a los cambios de la
+
+(89:40) población objetivo, o sea, hacer cada
+
+(89:42) vez más que el algoritmo sea lo más
+
+(89:43) preciso posible y esté lo más ajustado
+
+(89:47) posible a esa población específica que
+
+(89:50) yo estoy analizando, ¿no? Población como
+
+(89:52) una colección de datos y de tareas
+
+(89:55) específicas.
+
+(89:58) Obviamente como reto validar con más
+
+(90:00) frecuencia, control de grados de
+
+(90:02) libertad, bueno, lo que sea.
+
+(90:04) Sistemas y software, obviamente la
+
+(90:06) tendencia operar con cloud,
+
+(90:09) operar con edge computing,
+
+(90:12) ¿de acuerdo? O sea, operar esto en los
+
+(90:14) bordes de
+
+(90:16) de de los sistemas acá entra a jugar
+
+(90:18) también todo el tema
+
+(90:19) de eh que hablábamos de las redes,
+
+(90:22) etcétera, etcétera, y operar con
+
+(90:25) arquitecturas del tipo escalable.
+
+(90:27) Obviamente el reto invertir en
+
+(90:29) infraestructura, etcétera.
+
+(90:33) Bueno, después tienen ahí un ejercicio,
+
+(90:35) pero igual yo acá
+
+(90:37) eh le le voy a dar para que interpreten
+
+(90:39) uno uno uno bien especificado.
+
+(90:42) Estadísticas que
+
+(90:44) desde ya le digo están casi fuera de
+
+(90:47) de valores.
+
+(90:50) Impactos en negocio y complejidad, esto
+
+(90:52) está muy orientado al tema de lo que
+
+(90:55) sería
+
+(90:56) eh modelo de negocios, ¿eh? Básicamente
+
+(90:59) espero que no no sería el objetivo
+
+(91:03) de máxima que a mí me interesaría para
+
+(91:04) para este análisis. Entonces,
+
+(91:06) conclusiones.
+
+(91:07) Machine learning detecta patrones y
+
+(91:10) mejora con la experiencia.
+
+(91:13) Datos, algoritmos y cómputos lo han
+
+(91:15) hecho viable a gran escala. Estos son
+
+(91:17) los tres grandes ejes. Fuente,
+
+(91:20) técnicas y algoritmos, capacidad de
+
+(91:22) procesamiento.
+
+(91:24) Aporta poder predictivo fundamental
+
+(91:28) y eficiencia en aplicaciones en
+
+(91:31) diferentes campos. Fíjense en que esto
+
+(91:33) hoy decir educación, finanzas, salud,
+
+(91:35) industria, operaciones es totalmente
+
+(91:37) relativo. Esto se ha abierto muchísimo.
+
+(91:40) Obviamente
+
+(91:43) el tema del precio
+
+(91:45) que es este fundamental
+
+(91:48) y viene dado justamente
+
+(91:51) eh
+
+(91:54) por el tema de la complejidad. Acá
+
+(91:55) cuando pone el precio es la complejidad,
+
+(91:58) o sea, lo que quiere decir es que el
+
+(92:00) costo que uno paga acá es el nivel de
+
+(92:02) complejidad que tiene que interpretar
+
+(92:04) que tiene que eh implementar. ¿Por qué?
+
+(92:06) Porque tiene que tener capacidad
+
+(92:07) interpretabilidad, tiene que tener
+
+(92:09) acciones de validación, asumir riesgos
+
+(92:12) de modelo, esto desde el punto de vista
+
+(92:14) de todo lo que sea los sesgos,
+
+(92:16) eh
+
+(92:17) la ética algorítmica, tema para otro
+
+(92:20) momento, y todo lo que sea la protección
+
+(92:22) de datos. Esto en definitiva redunda en
+
+(92:25) el concepto de precio específico tal
+
+(92:27) cual como lo conocemos.
+
+(92:29) ¿Hm?
+
+(92:31) Y por último, para capturar el valor,
+
+(92:34) bueno, validación, buena el buen buen
+
+(92:36) buen algoritmo, buena gestión es lo que
+
+(92:38) eh está planteando acá,
+
+(92:41) validación con diferentes digamos
+
+(92:43) operadores y obviamente también conocer
+
+(92:46) del tema que se está hablando.
+
+(92:49) Bien, ¿hasta acá alguna pregunta?
+
+(92:54) Bueno, esto es muy descriptivo.
+
+(92:56) No, no.
+
+(92:58) Está
+
+(92:59) y
+
+(93:00) espera que voy a dejar de compartir.
+
+(93:02) Listo.
+
+(93:04) ¿Quedó interpretado la presentación de
+
+(93:06) de de lo que es machine learning?
+
+(93:11) Sí, sí, profe.
+
+(93:12) Gente, necesito alguna respuesta más
+
+(93:14) allá de lo que siempre responden.
+
+(93:16) Este el el tema de del de lo remoto
+
+(93:19) tiene estas características. Bueno,
+
+(93:23) en el artículo este que ustedes tienen
+
+(93:26) eh espera que lo voy a volver a
+
+(93:28) compartir, primero lo voy a buscar,
+
+(93:31) pero en en el artículo que ustedes
+
+(93:32) tienen de eh machine learning,
+
+(93:37) está
+
+(93:38) van a ver que hay un ejemplo de un
+
+(93:41) de de un caso.
+
+(93:45) Espera que comparto [carraspeo] de
+
+(93:46) vuelta.
+
+(93:55) Lo voy a cerrar un poquito acá, espera
+
+(93:58) que lo bajar un poquito acá.
+
+(94:00) Lo que hemos hablado en las
+
+(94:01) presentaciones, la fuente, digamos, a
+
+(94:04) nivel de datos es lo que tienen acá.
+
+(94:08) ¿Hm?
+
+(94:10) Que pueden tener alguna cosita más como
+
+(94:12) para para analizar, eh, para redondear
+
+(94:16) lo que estuvimos
+
+(94:18) también viendo, incluso algunas
+
+(94:19) precisiones más
+
+(94:22) específicas, obviamente.
+
+(94:24) Y después,
+
+(94:29) déjenme ver que lo ubiqué bien,
+
+(94:31) hay un estudio
+
+(94:33) de caso a modo de interpretación.
+
+(94:39) Acá hay un ejercicio cuantitativo.
+
+(94:42) ¿Está bien?
+
+(94:43) Este ejercicio cuantitativo
+
+(94:46) habla
+
+(94:47) específicamente
+
+(94:49) de este un caso particular.
+
+(94:52) Bueno,
+
+(94:53) a mí lo que me interesa,
+
+(94:55) ven que acá empieza a hablar de las
+
+(94:57) diferentes fases, eh,
+
+(95:01) aplicación de las técnicas de
+
+(95:04) etcétera.
+
+(95:05) Lo que a mí me interesa de esto es que
+
+(95:07) le peguen una mirada, que lo relacionen
+
+(95:09) con lo que nosotros estuvimos viendo
+
+(95:11) acá, que aparezcan las dudas, las
+
+(95:12) consultas,
+
+(95:14) ¿de acuerdo? Y que a posteriori, un poco
+
+(95:16) lo que les había planteado antes, vean
+
+(95:19) si este escenario
+
+(95:21) del
+
+(95:22) puede relacionarse
+
+(95:25) con
+
+(95:26) la problemática que ustedes analizaron
+
+(95:29) en su eh trabajo final.
+
+(95:33) ¿Se entiende el planteo? Yo se lo voy a
+
+(95:35) escribir bien la consigna resumida en en
+
+(95:38) lo que sería el aula virtual,
+
+(95:41) eh, pero de movida podría ser
+
+(95:44) indicar cuál es el aporte del
+
+(95:47) en caso de ser adoptado por el sistema
+
+(95:51) del eh trabajo final o por el contexto
+
+(95:55) o por los
+
+(95:56) el proceso que engloba el que ustedes
+
+(95:59) analizaron,
+
+(96:02) determinar el criterio de ustedes, cuál
+
+(96:04) sería el el el
+
+(96:06) la factibilidad de implementación
+
+(96:09) está viendo un de de un eh tema como
+
+(96:12) este.
+
+(96:13) ¿Cuál sería el valor agregado que
+
+(96:15) ustedes creen
+
+(96:18) eh incorporarían no me refiero a
+
+(96:20) obviedades, eh que repitan una
+
+(96:23) diapositiva, no, para ustedes, para
+
+(96:25) ustedes concretamente como ingenieros,
+
+(96:27) qué sería ese valor agregado.
+
+(96:29) ¿Está?
+
+(96:30) Para aventar también un poco y y y
+
+(96:32) trabajar un poco el tema de el el no
+
+(96:35) positivismo tecnológico.
+
+(96:37) ¿Está?
+
+(96:39) ¿Qué técnicas de aprendizaje creen que
+
+(96:41) estarían involucradas?
+
+(96:43) Y técnicas en general de
+
+(96:45) cuál creen que serían las más
+
+(96:46) apropiadas. Como siempre les pido
+
+(96:50) un análisis
+
+(96:52) particular propio de cada uno de
+
+(96:55) ustedes.
+
+(96:56) ¿Hm?
+
+(96:57) Y recuerden que en esos análisis siempre
+
+(96:59) terminan con conclusiones y las
+
+(97:01) conclusiones no tienen que ser
+
+(97:04) este
+
+(97:05) endulzadas.
+
+(97:07) Lo que ustedes crean que sea.
+
+(97:09) Fundamentando por qué me parece que sí,
+
+(97:11) por qué me parece que no, por qué me
+
+(97:13) parece tal cosa, por qué me parece tal
+
+(97:14) otra. ¿Se comprende lo que les pido?
+
+(97:18) Sí, sí.
+
+(97:19) Perfecto.
+
+(97:20) ¿Hm?
+
+(97:21) Bueno.
+
+(97:23) Yo cierro acá, es más, ya les doy este
+
+(97:25) tiempo, pueden hacer lo que quieran, si
+
+(97:26) alguno quiere puede pegarle una mirada a
+
+(97:28) esto
+
+(97:29) eh como para complementar el el artículo
+
+(97:32) este del ejercicio cuantitativo e ir
+
+(97:34) pensando
+
+(97:35) el
+
+(97:36) el otro ejemplo. Yo les voy a dar para
+
+(97:38) esto,
+
+(97:40) ¿está bien? Esperen que ya lo voy a
+
+(97:42) anotar, déjame ver la fecha, estamos a 7
+
+(97:45) 14 bueno, le voy a dar para fecha de
+
+(97:47) entrega el 21.
+
+(97:59) ¿Está?
+
+(98:00) Como para que
+
+(98:02) yo le pueda pegar una mirada a priori
+
+(98:04) por si alguien tiene que agregar alguna
+
+(98:05) cosa más.
+
+(98:06) ¿De acuerdo? Esta es condición necesaria
+
+(98:08) también para este aprobar, o sea, lo
+
+(98:10) tienen que hacer. Lo mismo que hay un
+
+(98:12) trabajo de IoT que yo les había pedido,
+
+(98:15) ¿está? Que también lo tienen que
+
+(98:17) implementar.
+
+(98:18) Este me interesa bastante
+
+(98:21) porque creo que de acá pueden sacar
+
+(98:22) cosas, sobre todo cuestiones que se
+
+(98:24) están dando en el campo, por eso yo les
+
+(98:26) nombro mucho a los de la cámara. También
+
+(98:28) les podría hablar de ejemplos en
+
+(98:30) medicina.
+
+(98:31) ¿De acuerdo? O sea, hay muchísimo de
+
+(98:33) esto como para mirar, para leer y para
+
+(98:35) observar qué está pasando en la calle.
+
+(98:37) Bueno.
+
+(98:39) ¿Todos de acuerdo?
+
+(98:40) Perdón, yo tengo una pregunta con el
+
+(98:42) formato, o sea,
+
+(98:44) sería como igual que con el lo de IoT un
+
+(98:47) capítulo aparte en el TP final o es un
+
+(98:50) trabajo extra, digamos, con la temática
+
+(98:53) Esto sería un informe aparte.
+
+(98:56) Okay.
+
+(98:57) ¿Está? Está bien que me lo me lo hiciste
+
+(99:00) aclarar. Este sería un formato aparte.
+
+(99:03) ¿En lo que estamos en lo que elegimos
+
+(99:05) para el TP?
+
+(99:06) En lo que eligieron para Sí, todo
+
+(99:08) siempre en lo que eligieron para el TP.
+
+(99:10) Perfecto.
+
+(99:11) Eh, para anclarlo a algo. ¿Entienden lo
+
+(99:14) que les digo? Porque si no es una cosa
+
+(99:15) muy genérica. Para anclarlo a algo y ya
+
+(99:18) que vienen laburando hace un tiempo con
+
+(99:20) con el con el trabajo y también tratan
+
+(99:24) de involucrar lo de eh IoT en en el en
+
+(99:27) el trabajo, sigamos en esa línea.
+
+(99:30) ¿Está? ¿Por qué te lo pido aparte?
+
+(99:33) Porque como el trabajo lo tenés que
+
+(99:34) entregar la última fecha, capaz que no
+
+(99:37) llegaste y encima le tenés que agregar
+
+(99:38) esto, capaz que llegás menos. Bueno,
+
+(99:40) hacelo esto en paralelo y después de
+
+(99:42) última lo vinculan
+
+(99:45) Perfecto.
+
+(99:45) al trabajo. ¿Quedó claro?
+
+(99:48) ¿Y la entrega es con el mismo grupo del
+
+(99:49) TP
+
+(99:50) o es individual?
+
+(99:51) Es individual la entrega. Si quieren lo
+
+(99:53) pueden trabajar juntos, pero la entrega
+
+(99:55) es individual. No hay problema en que lo
+
+(99:56) trabajen juntos.
+
+(99:57) ¿Eh? Es más, no me parece mal porque
+
+(100:00) intercambian cosas, pero la entrega
+
+(100:01) individual. Así me queda a cada uno de
+
+(100:03) ustedes con todos los trabajos. Sí.
+
+(100:05) Alguien me preguntaba algo más.
+
+(100:07) Sí, con respecto a lo de IoT, o sea, es
+
+(100:10) la misma idea, sería hacerlo por
+
+(100:12) separado?
+
+(100:13) No, el IoT directamente si querés como
+
+(100:16) trabajamos la práctica y todo, ya lo
+
+(100:18) entregan eh definitivamente, creo que
+
+(100:20) eso lo van a entregar más sin problemas
+
+(100:22) directamente con el trabajo final.
+
+(100:25) Bien, y con respecto a los puntos por
+
+(100:27) ahí que había que tocar con respecto a
+
+(100:29) esa relación,
+
+(100:31) eh ¿hay algo concreto o es algo más de
+
+(100:33) así de conclusiones y
+
+(100:36) No, lo más
+
+(100:37) lo más concreto que puedan, o sea, hagan
+
+(100:39) el análisis
+
+(100:40) asociado a estas cuestiones que también
+
+(100:42) son generales, pero que vimos, tipo de
+
+(100:43) técnica, si sería de un tipo inferencial
+
+(100:47) o no.
+
+(100:49) Ese concepto lo más preciso que puedan y
+
+(100:52) lo lo más abajo que puedan ir con el con
+
+(100:54) el análisis.
+
+(100:56) Okay, igual eso es entonces dentro del
+
+(100:58) trabajo ese esa parte sí.
+
+(101:00) Sí.
+
+(101:00) Okay, gracias.
+
+(101:02) pero dentro del trabajo para
+
+(101:04) estamos hablando del informe
+
+(101:05) independiente de Machine Learning.
+
+(101:07) Ah, no, no, perdón, yo me refería al IoT
+
+(101:09) que es lo que veníamos viendo antes, que
+
+(101:11) habíamos dicho que que lo teníamos que
+
+(101:12) relacionar en nuestro trabajo final.
+
+(101:15) Sí, sí, sí, seguro, hay que relacionarlo
+
+(101:17) lo más abajo posible, sobre todo después
+
+(101:18) de la experiencia que hicimos el otro
+
+(101:19) día. ¿Está?
+
+(101:21) Traten de encontrarlo por ese lugar.
+
+(101:23) Claro, pero ¿hay alguna estructura por
+
+(101:25) ahí de puntos a tocar dentro de esa
+
+(101:27) relación o es más como de modo de
+
+(101:29) conclusiones y que nosotros
+
+(101:31) desarrollemos?
+
+(101:32) esto es un informe que yo les pido a
+
+(101:33) ustedes, cómo involucrarían el IoT,
+
+(101:35) dónde encuentran IoT, qué elementos
+
+(101:37) podrían incorporar, qué elementos
+
+(101:39) deberían de utilizar.
+
+(101:41) Eso.
+
+(101:42) Bien, pero
+
+(101:44) no sé si la estoy entendiendo, pero eso
+
+(101:46) sí sería dentro del trabajo práctico,
+
+(101:48) para el final.
+
+(101:49) El IoT ya directamente lo entregan como
+
+(101:52) un anexo del trabajo práctico.
+
+(101:53) Bien, eso, perfecto.
+
+(101:55) ¿Está? Y este me lo entregan por afuera,
+
+(101:57) así yo lo puedo pegar una mirada antes.
+
+(101:59) Okay, dale, gracias, profe.
+
+(102:00) bien con el tema del 21? ¿Todos están de
+
+(102:03) acuerdo?
+
+(102:05) Sí, sí.
+
+(102:06) ¿Sí? Bueno.
+
+(102:07) Dale.
+
+(102:08) Bueno, chicos, les pido disculpas
+
+(102:10) nuevamente por el retraso.
+
+(102:12) ¿Está? Eh, pero bueno, no me queda mucho
+
+(102:16) más que eso.
+
+(102:18) ¿Alguna consulta?
+
+(102:20) Profe, después de la clase se queda que
+
+(102:23) tengo que hablar algo con usted.
+
+(102:25) Sí, sí. Decime tu apellido.
+
+(102:28) Azcorti.
+
+(102:29) Ah, vos Azcorti, sí.
+
+(102:34) Eh, la presentación queda para el 21 y
+
+(102:35) el recuperatorio para el 28 entonces.
+
+(102:37) Sí, eh los recuperatorios
+
+(102:40) el recuperatorio que ya está fijado o
+
+(102:43) ¿no lo había fijado todavía?
+
+(102:44) Sí, creo que sí, pero como no estuve
+
+(102:45) viendo la clase tuve un problemita eh
+
+(102:47) quería confirmar.
+
+(102:48) Sí, sí, sí, la fecha que habíamos
+
+(102:50) planteado.
+
+(102:51) Perfecto. Y el 21 se presenta todos los
+
+(102:53) que esté de ATPs.
+
+(102:54) ¿Cómo?
+
+(102:55) El 21 se presenta todos los que esté
+
+(102:57) ATPs.
+
+(102:58) Eh, sí, no, en realidad
+
+(103:01) el TP final puedes entregarlo el 28.
+
+(103:05) Eh, okay. Joya.
+
+(103:06) ¿Hm?
+
+(103:07) Este trabajo es el 21.
+
+(103:10) Sí, esto eh esto no es tan duro como el
+
+(103:13) otro TP final, así que eso lo puedo ver
+
+(103:15) en
+
+(103:15) Bueno.
+
+(103:17) Bárbaro.
+
+(103:17) Bueno, muchas gracias.
+
+(103:18) No, gracias a vos.
+
+(103:20) Bueno, listo chicos, ¿alguna otra
+
+(103:21) consulta?
+
+(103:27) Ahí hicieron una pregunta por el chat,
+
+(103:28) profe.
+
+(103:29) Ah, esperá porque la tengo compartida.
+
+(103:31) Dame un segundo.
+
+(103:34) Preguntando si ya están las notas.
+
+(103:37) No, no, no, no las tengo las notas,
+
+(103:38) seguramente la semana que viene.
+
+(103:41) No, no, no las tengo. ¿Hm?
+
+(103:44) Esperá que lo
+
+(103:46) esperá que dejo de compartir y lo
+
+(103:48) contesto en el chat.
+
+(103:52) ¿Hm?
+
+(103:54) Entonces, notas. Ahí les pongo.
+
+(104:12) Ahí está.
+
+(104:14) ¿Qué más, chicos?
+
+(104:19) Me parece que nada más.
+
+(104:20) Bueno.
+
+(104:21) Por mi parte nada más.
+
+(104:22) Listo, bárbaro. Les agradezco la
+
+(104:25) participación, ¿hm?
+
+(104:27) Y nos vemos el sábado que viene.
+
+(104:32) Dale.
+
+(104:32) Presencial, ¿no, profe?
+
+(104:34) ¿Cómo?
+
+(104:35) Presencial
+
+(104:36) Sí, sí, sí, como siempre, la clase
+
+(104:37) presencial. Esto ya habíamos quedado en
+
+(104:39) su momento que los fines de semana
+
+(104:41) largos hacíamos la posibilidad de que
+
+(104:43) sea
+
+(104:45) eh remota. Hoy me hubiera presencial
+
+(104:48) efectivamente porque
+
+(104:50) acá cada uno tenemos algunos problemas
+
+(104:51) de energía.
+
+(104:53) Y siempre es un tema de energía, no no
+
+(104:55) es un tema ni siquiera de que no no
+
+(104:56) tengo acceso.
+
+(104:59) Pero bueno.
+
+(104:59) última cosa, profe, ¿la presentación
+
+(105:01) esta que estuvimos viendo están en el
+
+(105:03) aula también?
+
+(105:05) Eh, no, pero se las puedo subir.
+
+(105:07) Ah, buenísimo. Sí, estaría buenísimo.
+
+(105:09) Sí, sí.
+
+(105:10) Perfecto, gracias, ahora sí.
+
+(105:12) No hay por qué.
+
+(105:13) Bueno, chicos.
+
+(105:14) una consulta, perdón.
+
+(105:16) No, no pasa nada, todo lo que quieras.
+
+(105:18) fin de que viene no no es fin de largo
+
+(105:20) también?
+
+(105:22) ¿Cuál? ¿El fin de semana
+
+(105:24) que viene?
+
+(105:24) perdón, el de el el del 21.
+
+(105:27) El del 21.
+
+(105:30) Ah, no sé, puede ser.
+
+(105:32) Pero en ese caso me parece que no ya
+
+(105:34) estamos sobre el fin de la clase, no sé
+
+(105:36) si nos conviene que sea
+
+(105:38) eh remota.
+
+(105:39) Okay.
+
+(105:40) Déjame que después lo vea, pero no creo
+
+(105:42) porque más que nada porque ya como están
+
+(105:44) entregando los los trabajos me parecería
+
+(105:46) que
+
+(105:48) que es media complicada, pero déjamelo
+
+(105:49) verlo, charlamos en todo caso el sábado
+
+(105:51) que viene.
+
+(105:52) Dale, gracias.
+
+(105:53) ¿Te parece?
+
+(105:54) Sí, sí.
+
+(105:55) Bárbaro.
+
+(105:57) ¿Alguien más?
+
+(106:02) Nada más, Omar.
+
+(106:03) Nada más. Hasta luego, profe, muchas
+
+(106:05) gracias.
+
+(106:05) Listo, me quedo acá con el compañero.
+
+(106:07) Que les vaya muy bien, que tengan buen
+
+(106:08) fin de semana.
+
+(106:09) buen fin de
