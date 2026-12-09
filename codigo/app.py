@@ -794,6 +794,10 @@ class DVFSSimulatorWindow:
 
         for cv in self._scroll_canvases:
             cv.configure(bg=th["app_bg"])
+        if hasattr(self, "main_plot_canvas"):
+            self.main_plot_canvas.configure(bg=th["card_bg"])
+            self.main_plot_inner.configure(bg=th["card_bg"])
+            self.main_plot_wrap.configure(bg=th["card_bg"])
         for box in self._card_boxes:
             box.configure(bg=th["card_bg"], highlightbackground=th["card_border"])
         for hdr in self._card_titles:
@@ -843,6 +847,8 @@ class DVFSSimulatorWindow:
 
     def _on_toggle_dark(self):
         self._apply_theme_to_widgets()
+        if hasattr(self, "main_plot_canvas"):
+            self._sync_main_plot_height()
         self._refresh_main_view()
         self._refresh_cmp_view()
         self._redraw_snapshots()
@@ -861,6 +867,8 @@ class DVFSSimulatorWindow:
                 title_lbl.configure(font=(f, 8 if proj else 7, "bold"))
                 val_lbl.configure(font=(f, 10 if proj else 8, "bold"))
                 sub_lbl.configure(font=(f, 8 if proj else 7))
+        if hasattr(self, "main_plot_canvas"):
+            self._sync_main_plot_height()
         self._refresh_main_view()
         self._refresh_cmp_view()
         self._redraw_snapshots()
@@ -987,6 +995,7 @@ class DVFSSimulatorWindow:
         show_labels: bool = True,
         badge_ax_cpu=None,
         badge_ax_dist=None,
+        badge_ax_th=None,
     ):
         """Sombrea en rojo/naranja los intervalos de falla y añade etiquetas legibles."""
         if not ts:
@@ -1017,17 +1026,18 @@ class DVFSSimulatorWindow:
                     zorder=7,
                 )
 
+        th_label_ax = badge_ax_th if badge_ax_th is not None else badge_ax_dist
         for t0, t1 in th_spans:
             for ax in axes:
                 ax.axvspan(t0 - 0.5, t1 + 0.5, color=th["th_span"], alpha=0.22, zorder=0)
-            if show_labels and badge_ax_dist is not None:
-                overlaps_dos = any(not (t1 < d0 or t0 > d1) for d0, d1 in dos_spans)
+            if show_labels and th_label_ax is not None:
+                overlaps_dos = (badge_ax_th is None) and any(not (t1 < d0 or t0 > d1) for d0, d1 in dos_spans)
                 y_pos = 0.80 if overlaps_dos else 0.96
-                badge_ax_dist.text(
+                th_label_ax.text(
                     (t0 + t1) / 2.0,
                     y_pos,
                     "PROCHOT# ≥90°C",
-                    transform=badge_ax_dist.get_xaxis_transform(),
+                    transform=th_label_ax.get_xaxis_transform(),
                     ha="center",
                     va="top",
                     fontsize=fs,
@@ -1518,14 +1528,35 @@ class DVFSSimulatorWindow:
         self._card_boxes.append(chart_card)
         self.right_pane_main.add(chart_card, weight=5)
 
-        self.fig_main = Figure(figsize=(10.2, 6.8), dpi=100, facecolor=self._th()["card_bg"])
+        self.main_plot_wrap = tk.Frame(chart_card, bg=self._th()["card_bg"])
+        self.main_plot_wrap.pack(fill="both", expand=True, padx=4, pady=(4, 0))
+
+        self.main_plot_canvas = tk.Canvas(
+            self.main_plot_wrap,
+            bg=self._th()["card_bg"],
+            highlightthickness=0,
+            borderwidth=0,
+        )
+        main_plot_scroll = ttk.Scrollbar(self.main_plot_wrap, orient="vertical", command=self.main_plot_canvas.yview)
+        self.main_plot_inner = tk.Frame(self.main_plot_canvas, bg=self._th()["card_bg"])
+        self._main_plot_win_id = self.main_plot_canvas.create_window((0, 0), window=self.main_plot_inner, anchor="nw")
+        self.main_plot_canvas.configure(yscrollcommand=main_plot_scroll.set)
+        self.main_plot_canvas.pack(side="left", fill="both", expand=True)
+        main_plot_scroll.pack(side="right", fill="y")
+
+        self.fig_main = Figure(figsize=(10.2, 12.6), dpi=100, facecolor=self._th()["card_bg"])
         self._rebuild_main_axes()
-        self.canvas_main = FigureCanvasTkAgg(self.fig_main, master=chart_card)
-        self.canvas_main.get_tk_widget().pack(fill="both", expand=True, padx=4, pady=(4, 0))
+        self.canvas_main = FigureCanvasTkAgg(self.fig_main, master=self.main_plot_inner)
+        self.main_mpl_widget = self.canvas_main.get_tk_widget()
+        self.main_mpl_widget.pack(fill="both", expand=True)
         self.canvas_main.mpl_connect("motion_notify_event", self._on_hover_main)
         self.canvas_main.mpl_connect("axes_leave_event", lambda _e: self._clear_hover_display(
             self.canvas_main, self._main_vlines, self._main_tooltips, "_main_hover_idx"
         ))
+
+        self.main_plot_canvas.bind("<Configure>", self._on_main_plot_viewport_resize)
+        self.main_plot_wrap.bind("<Enter>", self._bind_main_plot_wheel)
+        self.main_plot_wrap.bind("<Leave>", self._unbind_main_plot_wheel)
 
         toolbar_frame = tk.Frame(chart_card, bg=self._th()["tb_bg"])
         toolbar_frame.pack(fill="x", padx=4, pady=(0, 2))
@@ -1665,15 +1696,49 @@ class DVFSSimulatorWindow:
         self.block_cards["sensor"][2].configure(text=f"ΔV: {rec['volts'] - sp_v:+.2f} V vs θi")
         self._style_block_card("sensor", "crit" if crit_cpu else "neutral")
 
+    def _main_plot_target_height(self) -> int:
+        return 1440 if self.v_projector.get() else 1260
+
+    def _sync_main_plot_height(self):
+        if not hasattr(self, "main_plot_canvas"):
+            return
+        w = max(self.main_plot_canvas.winfo_width(), 480)
+        h = self._main_plot_target_height()
+        self.main_plot_canvas.itemconfigure(self._main_plot_win_id, width=w, height=h)
+        self.main_mpl_widget.configure(width=w, height=h)
+        self.main_plot_canvas.configure(scrollregion=(0, 0, w, h))
+
+    def _on_main_plot_viewport_resize(self, event):
+        w = max(event.width, 480)
+        h = self._main_plot_target_height()
+        self.main_plot_canvas.itemconfigure(self._main_plot_win_id, width=w, height=h)
+        self.main_mpl_widget.configure(width=w, height=h)
+        self.main_plot_canvas.configure(scrollregion=(0, 0, w, h))
+
+    def _bind_main_plot_wheel(self, _event):
+        self.main_plot_canvas.bind_all("<MouseWheel>", self._on_main_plot_mousewheel)
+        self.main_plot_canvas.bind_all("<Button-4>", lambda _e: self.main_plot_canvas.yview_scroll(-1, "units"))
+        self.main_plot_canvas.bind_all("<Button-5>", lambda _e: self.main_plot_canvas.yview_scroll(1, "units"))
+
+    def _unbind_main_plot_wheel(self, _event):
+        self.main_plot_canvas.unbind_all("<MouseWheel>")
+        self.main_plot_canvas.unbind_all("<Button-4>")
+        self.main_plot_canvas.unbind_all("<Button-5>")
+
+    def _on_main_plot_mousewheel(self, event):
+        delta = -1 * (event.delta if abs(event.delta) < 10 else int(event.delta / 120))
+        self.main_plot_canvas.yview_scroll(delta, "units")
+
     def _rebuild_main_axes(self):
         self.fig_main.clear()
-        n_rows = 4 if self.v_show_pid_plot.get() else 3
-        ratios = [1.22, 1.0, 0.95, 0.95] if n_rows == 4 else [1.18, 1.0, 0.95]
-        self.axes_main = list(self.fig_main.subplots(n_rows, 1, sharex=True, gridspec_kw={"height_ratios": ratios}))
-        self.ax_main_temp = self.axes_main[1].twinx()
+        ratios = [0.85, 1.0, 1.0, 1.0, 0.95, 0.95, 1.15]
+        self.axes_main = list(
+            self.fig_main.subplots(7, 1, sharex=True, gridspec_kw={"height_ratios": ratios})
+        )
+        self.ax_main_ref_v = self.axes_main[0].twinx()
+        self.ax_main_cpu_v = self.axes_main[6].twinx()
 
     def _on_toggle_pid_plot(self):
-        self._rebuild_main_axes()
         self._redraw_plot_main()
 
     def _add_slider(self, parent, label, var, lo, hi, step, fmt, on_change=None, card: bool = False):
@@ -2092,10 +2157,10 @@ class DVFSSimulatorWindow:
     def _redraw_plot_main(self):
         th = self._th()
         params = self._get_main_params()
-        ax1, ax2, ax3 = self.axes_main[:3]
-        ax4 = self.axes_main[3] if len(self.axes_main) > 3 else None
-        ax2_t = self.ax_main_temp
-        all_axes = list(self.axes_main) + [ax2_t]
+        ax_ref, ax_err, ax_pid, ax_dvfs, ax_p1, ax_p2, ax_cpu = self.axes_main
+        ax_ref_v = self.ax_main_ref_v
+        ax_cpu_v = self.ax_main_cpu_v
+        all_axes = list(self.axes_main) + [ax_ref_v, ax_cpu_v]
         for ax in all_axes:
             ax.clear()
 
@@ -2110,37 +2175,73 @@ class DVFSSimulatorWindow:
             data = self.engine.history
             details = self.engine.step_details
 
+        show_pid_breakdown = self.v_show_pid_plot.get()
+        pid_title_base = (
+            "3. Acción de Control PID: u(k) y desglose P / I / D"
+            if show_pid_breakdown
+            else "3. Acción de Control PID: Señal de salida u(k)"
+        )
+
         if not data:
             self._main_hover_cache = None
             self._main_vlines = []
             self._main_tooltips = {}
             for ax_i, ax in enumerate(self.axes_main):
-                self._style_axes_clean(ax, keep_right=(ax_i == 1))
-                ax.tick_params(labelsize=8.5 * fs, colors=th["tick"])
-            self._style_twin_axes_clean(ax2_t)
-            ax2_t.tick_params(labelsize=8.5 * fs, colors=th["tick"])
-            ax2_t.yaxis.set_label_position("right")
-            ax2_t.yaxis.tick_right()
-            ax1.text(0.5, 0.5, "Presioná '▶ Iniciar' o '⚡ 300 s' para visualizar la simulación",
-                     ha="center", va="center", transform=ax1.transAxes, fontsize=11 * fs, color=th["fg_muted"])
-            ax1.set_title("% Uso de CPU (Variable Controlada)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
-            ax2.set_title("Perturbaciones: Tráfico (req/s) y Temperatura (°C)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
-            ax3.set_title("Actuador DVFS: Frecuencia de Reloj (GHz)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
-            if ax4 is not None:
-                ax4.set_title("Desglose PID: P / I / D y u(k)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
-            self.axes_main[-1].set_xlabel("Tiempo simulado t [segundos reales, Δt = 1.0 s]", fontsize=9 * fs, color=th["axis_label"])
-            self.fig_main.tight_layout(pad=0.85, h_pad=0.65)
+                self._style_axes_clean(ax, keep_right=(ax_i in (0, 6)))
+                ax.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+            for ax_t in (ax_ref_v, ax_cpu_v):
+                self._style_twin_axes_clean(ax_t)
+                ax_t.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+                ax_t.yaxis.set_label_position("right")
+                ax_t.yaxis.tick_right()
+
+            ax_ref.set_ylim(30, 100)
+            ax_ref_v.set_ylim(1.5, 5.0)
+            ax_ref.set_ylabel("SP (%)", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_ref_v.set_ylabel("θi (V)", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_err.set_ylabel("Error (%)", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_pid.set_ylabel("u(k) (GHz)", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_dvfs.set_ylabel("Frec (GHz)", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_p1.set_ylabel("Req / s", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_p2.set_ylabel("Temp (°C)", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_cpu.set_ylim(0, 110)
+            ax_cpu_v.set_ylim(0, 5.5)
+            ax_cpu.set_ylabel("% CPU", fontsize=8.5 * fs, color=th["axis_label"])
+            ax_cpu_v.set_ylabel("f(t) [V]", fontsize=8.5 * fs, color=th["axis_label"])
+
+            ax_cpu.text(
+                0.5,
+                0.5,
+                "Presioná '▶ Iniciar' o '⚡ 300 s' para visualizar las 7 señales alineadas",
+                ha="center",
+                va="center",
+                transform=ax_cpu.transAxes,
+                fontsize=10.5 * fs,
+                color=th["fg_muted"],
+            )
+            ax_ref.set_title("1. Referencia / Setpoint (θi)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_err.set_title("2. Error del Lazo e(t) = y(t) − θi", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_pid.set_title(pid_title_base, loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_dvfs.set_title("4. Actuador DVFS — Frecuencia de Reloj (f_CPU)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_p1.set_title("5a. Perturbación Externa P₁: Demanda de Tráfico (req/s)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_p2.set_title("5b. Perturbación Interna P₂: Temperatura de Silicio (°C)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_cpu.set_title("6. Variable Controlada (% Uso de CPU) y Realimentación f(t) [0–5 V]", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+            ax_cpu.set_xlabel("Tiempo simulado t [segundos reales — Δt = 1.0 s]", fontsize=9 * fs, color=th["axis_label"])
+            self.fig_main.tight_layout(pad=0.85, h_pad=0.55)
             self.canvas_main.draw_idle()
             return
 
         ts = [r["tiempo"] for r in data]
-        cpus = [r["cpu_usage"] for r in data]
         sps = [r["setpoint"] for r in data]
-        b_sup = [r["setpoint"] + r["banda"] for r in data]
-        b_inf = [r["setpoint"] - r["banda"] for r in data]
+        sps_v = [(sp / 100.0) * VOLTAJE_MAX for sp in sps]
+        bandas = [r["banda"] for r in data]
+        errs = [r["error"] for r in data]
+        us = [r["salida_pid"] for r in data]
+        frecs = [r["frecuencia"] for r in data]
         reqs = [r["peticiones"] for r in data]
         temps = [r["temperatura"] for r in data]
-        frecs = [r["frecuencia"] for r in data]
+        cpus = [r["cpu_usage"] for r in data]
+        volts = [r["volts"] for r in data]
         dos_mask = [bool(r["es_dos"]) for r in data]
         th_mask = [bool(r["throttling"]) for r in data]
         crit_mask = [float(r["cpu_usage"]) >= params["umbral"] for r in data]
@@ -2154,148 +2255,220 @@ class DVFSSimulatorWindow:
                 th_mask=th_mask,
                 crit_mask=crit_mask,
                 show_labels=True,
-                badge_ax_cpu=ax1,
-                badge_ax_dist=ax2,
+                badge_ax_cpu=ax_cpu,
+                badge_ax_dist=ax_p1,
+                badge_ax_th=ax_p2,
             )
 
-        # Gráfico 1: % CPU + Setpoint + Banda Muerta + Fallas en rojo
-        self._style_axes_clean(ax1)
-        ax1.fill_between(ts, b_inf, b_sup, color=th["deadband"], alpha=th["deadband_alpha"], label="Banda muerta (±tol)", zorder=1)
-        self._plot_cpu_with_faults(ax1, ts, cpus, params["umbral"], dos_mask, th_mask, crit_mask)
-        ax1.step(ts, sps, where="post", color=th["setpoint"], linestyle="--", linewidth=1.3 * lw, label=f"Setpoint ({params['setpoint']:.0f}%)", zorder=3)
-        ax1.axhline(y=params["umbral"], color=th["umbral"], linestyle="-.", linewidth=1.1 * lw, alpha=0.85, label=f"Umbral ({params['umbral']:.0f}%)", zorder=3)
-        ax1.axhline(y=100.0, color=th["ceil"], linestyle="-", linewidth=0.7, alpha=0.35)
-        ax1.set_ylabel("% CPU", fontsize=9 * fs, color=th["axis_label"])
-        ax1.set_ylim(20, 114)
-        ax1.tick_params(labelsize=8.5 * fs, colors=th["tick"])
-        ax1.set_title(
-            f"% Uso de CPU (Variable Controlada)  ·  t = {ts[0]}–{ts[-1]} s ({len(ts)} s)",
-            loc="left",
-            fontweight="bold",
-            fontsize=9.8 * fs,
-            color=th["title"],
-        )
-
-        # Marcas verticales de cambios de parámetros en vivo
+        # Marcas verticales de cambios de parámetros en vivo en todos los ejes
         if self.v_show_markers.get() and self.engine.param_events:
             t_min_vis, t_max_vis = ts[0], ts[-1]
             for ev_t, _ev_desc in self.engine.param_events:
                 if t_min_vis <= ev_t <= t_max_vis:
                     for ax_m in self.axes_main:
                         ax_m.axvline(x=ev_t, color=th["marker"], linestyle=":", linewidth=1.3, alpha=0.85)
-                    ax1.text(ev_t, 23, f"Δp@{ev_t}s", fontsize=7.5 * fs, color=th["marker"], rotation=90, va="bottom", clip_on=True)
+                    ax_ref.text(ev_t - 0.8, 34, f"Δp@{ev_t}s", fontsize=7.2 * fs, color=th["marker"], rotation=90, va="bottom", ha="right", clip_on=True)
 
-        leg1_loc = "lower right" if params["setpoint"] >= 55 else "upper right"
-        leg1 = ax1.legend(loc=leg1_loc, ncol=3, fontsize=7.4 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
-        for t_lbl in leg1.get_texts():
+        # -----------------------------------------------------------------
+        # 1. Referencia / Setpoint (θi) [%] y [V]
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_ref, keep_right=True)
+        self._style_twin_axes_clean(ax_ref_v)
+        sp_actual = params["setpoint"]
+        sp_actual_v = (sp_actual / 100.0) * VOLTAJE_MAX
+        ax_ref.step(
+            ts, sps, where="post", color=th["setpoint"], linewidth=1.9 * lw,
+            label=f"Setpoint θi ({sp_actual:.0f}% = {sp_actual_v:.2f} V)", zorder=4,
+        )
+        ax_ref.set_ylabel("SP (%)", fontsize=8.5 * fs, color=th["axis_label"])
+        ax_ref.set_ylim(30, 100)
+        ax_ref.set_yticks([40, 60, 75, 90])
+        ax_ref.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+
+        ax_ref_v.yaxis.set_label_position("right")
+        ax_ref_v.yaxis.tick_right()
+        ax_ref_v.set_ylabel("θi (V)", fontsize=8.5 * fs, color=th["setpoint"])
+        ax_ref_v.set_ylim(1.5, 5.0)
+        ax_ref_v.set_yticks([2.0, 3.0, 3.75, 4.5])
+        ax_ref_v.tick_params(axis="y", labelcolor=th["setpoint"], colors=th["tick"], labelsize=8.0 * fs)
+        leg_ref = ax_ref.legend(loc="upper right", fontsize=7.4 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_ref.get_texts():
             t_lbl.set_color(th["fg"])
+        ax_ref.set_title(
+            f"1. Referencia / Setpoint (θi = {sp_actual:.0f}% ≙ {sp_actual_v:.2f} V)  ·  t = {ts[0]}–{ts[-1]} s",
+            loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"],
+        )
 
-        # Gráfico 2: Perturbaciones (Peticiones + Temperatura)
-        self._style_axes_clean(ax2, keep_right=True)
-        self._style_twin_axes_clean(ax2_t)
-        l1 = ax2.plot(ts, reqs, color=th["req"], linewidth=1.5 * lw, label="Peticiones (req/s)")
-        if highlight and any(dos_mask):
-            ax2.scatter(
-                [t for t, d in zip(ts, dos_mask) if d],
-                [r for r, d in zip(reqs, dos_mask) if d],
-                color=th["cpu_dos"],
-                s=16 * lw,
-                zorder=5,
+        # -----------------------------------------------------------------
+        # 2. Error del Lazo e(t) [%] con Banda Muerta
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_err)
+        b_pos = bandas
+        b_neg = [-b for b in bandas]
+        ax_err.fill_between(
+            ts, b_neg, b_pos, color=th["deadband"], alpha=th["deadband_alpha"],
+            label=f"Banda Muerta (±{params['banda']:.1f}%)", zorder=1,
+        )
+        ax_err.step(ts, b_pos, where="post", color=th["th_cap"], linestyle="--", linewidth=0.9 * lw, alpha=0.8)
+        ax_err.step(ts, b_neg, where="post", color=th["th_cap"], linestyle="--", linewidth=0.9 * lw, alpha=0.8)
+        ax_err.axhline(y=0.0, color=th["ceil"], linestyle="-", linewidth=0.8, alpha=0.6)
+        ax_err.plot(ts, errs, color=th["cpu_norm"], linewidth=1.7 * lw, label="Error e(t)", zorder=4)
+        out_pts = [(t, e) for t, e, b in zip(ts, errs, bandas) if abs(e) > b]
+        if highlight and out_pts:
+            ax_err.scatter(
+                [p[0] for p in out_pts], [p[1] for p in out_pts],
+                color=th["cpu_dos"], s=14 * lw, zorder=5, label="Fuera de banda",
             )
-        ax2.set_ylabel("Req / s", color=th["req"], fontsize=9 * fs)
-        ax2.tick_params(axis="y", labelcolor=th["req"], colors=th["tick"], labelsize=8.5 * fs)
-        ax2.tick_params(axis="x", labelsize=8.5 * fs, colors=th["tick"])
-        r_min = min(reqs)
-        r_max = max(reqs)
-        ax2.set_ylim(max(0.0, r_min * 0.85), r_max * 1.28)
-
-        l2 = ax2_t.plot(ts, temps, color=th["temp"], linewidth=1.5 * lw, alpha=0.92, label="Temp. (°C)")
-        l3 = ax2_t.axhline(y=LIMITE_TERMICO, color=th["prochot"], linestyle="--", linewidth=1.1 * lw, label="PROCHOT# (90°C)")
-        if highlight and any(th_mask):
-            ax2_t.fill_between(
-                ts,
-                LIMITE_TERMICO,
-                temps,
-                where=np.array(th_mask, dtype=bool),
-                interpolate=True,
-                color=th["th_span"],
-                alpha=0.45,
-                zorder=2,
-            )
-            ax2_t.scatter(
-                [t for t, th_v in zip(ts, th_mask) if th_v],
-                [tp for tp, th_v in zip(temps, th_mask) if th_v],
-                color=th["cpu_crit"],
-                s=18 * lw,
-                zorder=5,
-            )
-        ax2_t.yaxis.set_label_position("right")
-        ax2_t.yaxis.tick_right()
-        ax2_t.set_ylabel("Temp (°C)", color=th["temp"], fontsize=9 * fs)
-        ax2_t.tick_params(axis="y", labelcolor=th["temp"], colors=th["tick"], labelsize=8.5 * fs)
-        ax2_t.set_ylim(30, 114)
-
-        lines = l1 + l2 + [l3]
-        leg2 = ax2.legend(lines, [l.get_label() for l in lines], loc="upper left", ncol=1, fontsize=7.4 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
-        for t_lbl in leg2.get_texts():
+        max_abs_err = max([abs(e) for e in errs] + bandas + [6.0])
+        err_lim = max(12.0, min(55.0, max_abs_err * 1.22))
+        ax_err.set_ylim(-err_lim, err_lim)
+        ax_err.set_ylabel("Error (%)", fontsize=8.5 * fs, color=th["axis_label"])
+        ax_err.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+        leg_err = ax_err.legend(loc="upper right", ncol=3, fontsize=7.3 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_err.get_texts():
             t_lbl.set_color(th["fg"])
-        ax2.set_title("Perturbaciones: Tráfico (req/s) y Temperatura (°C)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
+        ax_err.set_title("2. Error del Lazo e(t) = y(t) − θi  (Zona de Banda Muerta)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
 
-        # Gráfico 3: Actuador DVFS
-        self._style_axes_clean(ax3)
-        ax3.step(ts, frecs, where="post", color=th["dvfs"], linewidth=1.9 * lw, label="Frecuencia CPU")
-        if highlight and any(th_mask):
-            ax3.scatter(
-                [t for t, th_v in zip(ts, th_mask) if th_v],
-                [f for f, th_v in zip(frecs, th_mask) if th_v],
-                color=th["cpu_crit"],
-                s=18 * lw,
-                zorder=5,
-                label="Tope PROCHOT#",
-            )
-        ax3.axhline(y=params["frec_max"], color=th["fmax"], linestyle=":", linewidth=1.1 * lw, label=f"Máx ({params['frec_max']:.2f} GHz)")
-        ax3.axhline(y=TOPE_FREC_THROTTLING, color=th["th_cap"], linestyle="--", linewidth=1.1 * lw, alpha=0.85, label="Throttling (2.60 GHz)")
-        ax3.axhline(y=params["frec_min"], color=th["fmin"], linestyle=":", linewidth=1.1 * lw, label=f"Mín ({params['frec_min']:.2f} GHz)")
-        ax3.set_ylabel("Frecuencia (GHz)", fontsize=9 * fs, color=th["axis_label"])
-        ax3.set_ylim(max(0.4, params["frec_min"] - 0.55), params["frec_max"] + 0.45)
-        ax3.tick_params(labelsize=8.5 * fs, colors=th["tick"])
-        leg3 = ax3.legend(loc="lower right", ncol=3, fontsize=7.3 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
-        for t_lbl in leg3.get_texts():
-            t_lbl.set_color(th["fg"])
-        ax3.set_title("Actuador DVFS: Frecuencia de Reloj (GHz)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
-
-        # Gráfico 4 opcional: Desglose P / I / D y u(k)
-        if ax4 is not None:
-            self._style_axes_clean(ax4)
+        # -----------------------------------------------------------------
+        # 3. Acción de Control PID u(k) [GHz] (+ P/I/D si está tildado)
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_pid)
+        ax_pid.axhline(y=0.0, color=th["ceil"], linestyle="-", linewidth=0.8, alpha=0.6)
+        if show_pid_breakdown and details:
             ps = [d["p"] for d in details]
             is_ = [d["i"] for d in details]
             ds = [d["d"] for d in details]
-            us = [r["salida_pid"] for r in data]
-            ax4.axhline(y=0.0, color=th["ceil"], linestyle="-", linewidth=0.8, alpha=0.6)
-            ax4.plot(ts, ps, color=th["pid_p"], linewidth=1.2 * lw, label="Acción P")
-            ax4.plot(ts, is_, color=th["pid_i"], linewidth=1.2 * lw, label="Acción I")
-            ax4.plot(ts, ds, color=th["pid_d"], linewidth=1.2 * lw, label="Acción D")
-            ax4.plot(ts, us, color=th["pid_u"], linestyle="--", linewidth=1.5 * lw, label="Total u(k)")
-            ax4.set_ylabel("ΔFrec PID (GHz)", fontsize=9 * fs, color=th["axis_label"])
-            ax4.margins(y=0.28)
-            ax4.tick_params(labelsize=8.5 * fs, colors=th["tick"])
-            leg4 = ax4.legend(loc="upper right", ncol=4, fontsize=7.4 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
-            for t_lbl in leg4.get_texts():
-                t_lbl.set_color(th["fg"])
-            ax4.set_title("Desglose del Controlador PID: P / I / D y u(k)", loc="left", fontweight="bold", fontsize=9.8 * fs, color=th["title"])
+            ax_pid.plot(ts, ps, color=th["pid_p"], linewidth=1.25 * lw, label="Acción P", zorder=3)
+            ax_pid.plot(ts, is_, color=th["pid_i"], linewidth=1.25 * lw, label="Acción I", zorder=3)
+            ax_pid.plot(ts, ds, color=th["pid_d"], linewidth=1.25 * lw, label="Acción D", zorder=3)
+            ax_pid.plot(ts, us, color=th["pid_u"], linestyle="--", linewidth=1.65 * lw, label="Salida u(k)", zorder=4)
+            ncol_pid = 4
+        else:
+            ax_pid.step(ts, us, where="post", color=th["pid_u"], linewidth=1.75 * lw, label="Salida PID u(k) [ΔGHz]", zorder=4)
+            ncol_pid = 1
+        ax_pid.set_ylabel("u(k) (GHz)", fontsize=8.5 * fs, color=th["axis_label"])
+        ax_pid.margins(y=0.25)
+        ax_pid.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+        leg_pid = ax_pid.legend(loc="upper right", ncol=ncol_pid, fontsize=7.3 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_pid.get_texts():
+            t_lbl.set_color(th["fg"])
+        ax_pid.set_title(pid_title_base, loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
 
-        self.axes_main[-1].set_xlabel("Tiempo simulado t [segundos reales — Δt = 1.0 s]", fontsize=9 * fs, color=th["axis_label"])
-        self._set_clean_xlim(self.axes_main[-1], ts)
+        # -----------------------------------------------------------------
+        # 4. Actuador DVFS — Frecuencia de Reloj (f_CPU) [GHz]
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_dvfs)
+        ax_dvfs.step(ts, frecs, where="post", color=th["dvfs"], linewidth=1.9 * lw, label="Frecuencia CPU", zorder=4)
+        if highlight and any(th_mask):
+            ax_dvfs.scatter(
+                [t for t, th_v in zip(ts, th_mask) if th_v],
+                [f for f, th_v in zip(frecs, th_mask) if th_v],
+                color=th["cpu_crit"], s=18 * lw, zorder=5, label="Tope PROCHOT#",
+            )
+        ax_dvfs.axhline(y=params["frec_max"], color=th["fmax"], linestyle=":", linewidth=1.1 * lw, label=f"Máx ({params['frec_max']:.2f} GHz)")
+        ax_dvfs.axhline(y=TOPE_FREC_THROTTLING, color=th["th_cap"], linestyle="--", linewidth=1.1 * lw, alpha=0.85, label="PROCHOT# (2.60 GHz)")
+        ax_dvfs.axhline(y=params["frec_min"], color=th["fmin"], linestyle=":", linewidth=1.1 * lw, label=f"Mín ({params['frec_min']:.2f} GHz)")
+        ax_dvfs.set_ylabel("Frec (GHz)", fontsize=8.5 * fs, color=th["axis_label"])
+        ax_dvfs.set_ylim(max(0.4, params["frec_min"] - 0.40), params["frec_max"] + 0.40)
+        ax_dvfs.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+        leg_dvfs = ax_dvfs.legend(loc="lower right", ncol=3, fontsize=7.2 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_dvfs.get_texts():
+            t_lbl.set_color(th["fg"])
+        ax_dvfs.set_title("4. Actuador DVFS — Frecuencia de Reloj (f_CPU)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
 
-        # Preparar caché y artistas para tooltip interactivo
+        # -----------------------------------------------------------------
+        # 5a. Perturbación Externa P₁: Tráfico de Usuarios / DoS [req/s]
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_p1)
+        ax_p1.plot(ts, reqs, color=th["req"], linewidth=1.6 * lw, label="Demanda de Tráfico (req/s)", zorder=4)
+        if highlight and any(dos_mask):
+            ax_p1.scatter(
+                [t for t, d in zip(ts, dos_mask) if d],
+                [r for r, d in zip(reqs, dos_mask) if d],
+                color=th["cpu_dos"], s=16 * lw, zorder=5, label="Ráfaga DoS",
+            )
+        ax_p1.set_ylabel("Req / s", fontsize=8.5 * fs, color=th["req"])
+        ax_p1.tick_params(axis="y", labelcolor=th["req"], colors=th["tick"], labelsize=8.2 * fs)
+        ax_p1.tick_params(axis="x", labelsize=8.2 * fs, colors=th["tick"])
+        r_min, r_max = min(reqs), max(reqs)
+        ax_p1.set_ylim(max(0.0, r_min * 0.85), max(r_max * 1.32, r_min + 500.0))
+        leg_p1 = ax_p1.legend(loc="upper right", ncol=1, fontsize=7.3 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_p1.get_texts():
+            t_lbl.set_color(th["fg"])
+        ax_p1.set_title("5a. Perturbación Externa P₁: Demanda de Tráfico / DoS (req/s)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+
+        # -----------------------------------------------------------------
+        # 5b. Perturbación Interna P₂: Temperatura de Silicio [°C]
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_p2)
+        ax_p2.plot(ts, temps, color=th["temp"], linewidth=1.6 * lw, label="Temperatura Silicio (°C)", zorder=4)
+        ax_p2.axhline(y=LIMITE_TERMICO, color=th["prochot"], linestyle="--", linewidth=1.1 * lw, label="Límite PROCHOT# (90°C)")
+        if highlight and any(th_mask):
+            ax_p2.fill_between(
+                ts, LIMITE_TERMICO, temps, where=np.array(th_mask, dtype=bool),
+                interpolate=True, color=th["th_span"], alpha=0.45, zorder=2,
+            )
+            ax_p2.scatter(
+                [t for t, th_v in zip(ts, th_mask) if th_v],
+                [tp for tp, th_v in zip(temps, th_mask) if th_v],
+                color=th["cpu_crit"], s=18 * lw, zorder=5,
+            )
+        ax_p2.set_ylabel("Temp (°C)", fontsize=8.5 * fs, color=th["temp"])
+        ax_p2.tick_params(axis="y", labelcolor=th["temp"], colors=th["tick"], labelsize=8.2 * fs)
+        ax_p2.tick_params(axis="x", labelsize=8.2 * fs, colors=th["tick"])
+        ax_p2.set_ylim(30, 118)
+        leg_p2 = ax_p2.legend(loc="upper right", ncol=2, fontsize=7.3 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_p2.get_texts():
+            t_lbl.set_color(th["fg"])
+        ax_p2.set_title("5b. Perturbación Interna P₂: Temperatura de Silicio (°C)", loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"])
+
+        # -----------------------------------------------------------------
+        # 6. Salida Controlada (% Uso de CPU) y Realimentación f(t) [0–5 V]
+        # -----------------------------------------------------------------
+        self._style_axes_clean(ax_cpu, keep_right=True)
+        self._style_twin_axes_clean(ax_cpu_v)
+        self._plot_cpu_with_faults(ax_cpu, ts, cpus, params["umbral"], dos_mask, th_mask, crit_mask)
+        umbral_v = (params["umbral"] / 100.0) * VOLTAJE_MAX
+        ax_cpu.axhline(
+            y=params["umbral"], color=th["umbral"], linestyle="-.", linewidth=1.15 * lw, alpha=0.88,
+            label=f"Umbral Crítico ({params['umbral']:.0f}% = {umbral_v:.2f} V)", zorder=3,
+        )
+        ax_cpu.axhline(y=100.0, color=th["ceil"], linestyle="-", linewidth=0.8, alpha=0.45, label="Saturación 100% (5.00 V)")
+        ax_cpu.set_ylabel("% CPU", fontsize=8.5 * fs, color=th["axis_label"])
+        ax_cpu.set_ylim(0, 110)
+        ax_cpu.set_yticks([0, 25, 50, 75, 85, 100])
+        ax_cpu.tick_params(labelsize=8.2 * fs, colors=th["tick"])
+
+        ax_cpu_v.yaxis.set_label_position("right")
+        ax_cpu_v.yaxis.tick_right()
+        ax_cpu_v.set_ylabel("f(t) [V]", fontsize=8.5 * fs, color=th["cpu_norm"])
+        ax_cpu_v.set_ylim(0.0, 5.5)
+        ax_cpu_v.set_yticks([0.0, 1.25, 2.5, 3.75, 4.25, 5.0])
+        ax_cpu_v.tick_params(axis="y", labelcolor=th["cpu_norm"], colors=th["tick"], labelsize=8.0 * fs)
+
+        leg_cpu = ax_cpu.legend(loc="lower right", ncol=3, fontsize=7.2 * fs, framealpha=0.92, facecolor=th["legend_bg"], edgecolor=th["legend_edge"])
+        for t_lbl in leg_cpu.get_texts():
+            t_lbl.set_color(th["fg"])
+        ax_cpu.set_title(
+            "6. Salida Controlada (% Uso de CPU) y Realimentación f(t) = H·y(t) [0–5 V]",
+            loc="left", fontweight="bold", fontsize=9.4 * fs, color=th["title"],
+        )
+
+        ax_cpu.set_xlabel("Tiempo simulado t [segundos reales — Δt = 1.0 s]", fontsize=9 * fs, color=th["axis_label"])
+        self._set_clean_xlim(ax_cpu, ts)
+
+        # Preparar caché y artistas para tooltip interactivo sincronizado en los 7 gráficos
         anchors = {
-            ax1: cpus,
-            ax2: reqs,
-            ax2_t: temps,
-            ax3: frecs,
+            ax_ref: sps,
+            ax_ref_v: sps_v,
+            ax_err: errs,
+            ax_pid: us,
+            ax_dvfs: frecs,
+            ax_p1: reqs,
+            ax_p2: temps,
+            ax_cpu: cpus,
+            ax_cpu_v: volts,
         }
-        if ax4 is not None:
-            anchors[ax4] = [r["salida_pid"] for r in data]
 
         self._main_hover_cache = {
             "ts": ts,
@@ -2309,7 +2482,7 @@ class DVFSSimulatorWindow:
             self.axes_main, anchors, font_size=7.8 * fs
         )
 
-        self.fig_main.tight_layout(pad=0.85, h_pad=0.65)
+        self.fig_main.tight_layout(pad=0.85, h_pad=0.55)
         self.canvas_main.draw_idle()
 
     def _on_hover_main(self, event):
